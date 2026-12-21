@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="4Y7qODP9ezeHuCoCS4rEuL3NYu0QfIItlyQR8flQmqg" />
-  <title>Clinical Psychology &bull; Psychometrics &bull; Research</title>
+  <title>Aastha Shetty — Clinical Psychology &bull; Psychometrics &bull; Research</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -49,38 +49,38 @@
       width: 0%;
       background: linear-gradient(90deg, var(--terracotta), var(--mustard));
       z-index: 100;
-      transition: width 0.1s linear;
+      transition: width 0.16s ease-out;
     }
 
-    /* Keyframe animations */
+    /* Slower, more legible notebook motion */
     @keyframes paperSettle {
-      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(22px); }
+      from { opacity: 0; transform: translateX(28px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes polaroidSettleLeft {
-      from { opacity: 0; transform: translateY(16px) rotate(-6deg) scale(0.96); }
+      from { opacity: 0; transform: translateY(22px) rotate(-7deg) scale(0.95); }
       to { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
     }
 
     @keyframes polaroidSettleRight {
-      from { opacity: 0; transform: translateY(18px) rotate(6deg) scale(0.96); }
+      from { opacity: 0; transform: translateY(24px) rotate(7deg) scale(0.95); }
       to { opacity: 1; transform: translateY(0) rotate(1.8deg) scale(1); }
     }
 
     @keyframes stampPress {
-      0% { opacity: 0; transform: scale(1.25) rotate(-8deg); }
-      65% { opacity: 1; transform: scale(0.95) rotate(-1deg); }
+      0% { opacity: 0; transform: scale(1.3) rotate(-9deg); }
+      65% { opacity: 1; transform: scale(0.96) rotate(-1deg); }
       100% { opacity: 1; transform: scale(1) rotate(-2deg); }
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -90,11 +90,10 @@
       75% { transform: rotate(3deg); }
     }
 
-    /* Scroll reveal helper */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px);
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.is-visible {
@@ -120,10 +119,10 @@
     .ribbon-brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
       font-family: "Fraunces", serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
 
     .ribbon-tag {
@@ -144,7 +143,7 @@
       color: var(--mustard);
       border-radius: 4px;
       transform: rotate(-2deg);
-      animation: stampPress 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stampPress 1s cubic-bezier(0.22, 1, 0.36, 1) both;
       display: inline-block;
     }
 
@@ -163,7 +162,7 @@
       border-radius: 999px 999px 4px 4px;
       cursor: pointer;
       font-size: 0.8rem;
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
 
     .tab-btn.active, .tab-btn:hover {
@@ -182,7 +181,7 @@
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.74rem;
-      transition: 0.2s ease;
+      transition: 0.25s ease;
     }
 
     .replay-btn:hover {
@@ -210,7 +209,7 @@
       border-radius: 18px;
       padding: 1.15rem;
       box-shadow: 6px 6px 0 var(--line);
-      animation: paperSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: paperSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .photo-stack { position: relative; margin-bottom: 1.15rem; }
@@ -223,13 +222,13 @@
       border: 2px solid var(--line);
       border-radius: 6px;
       transform: rotate(-2deg);
-      animation: polaroidSettleLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: polaroidSettleLeft 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
     .polaroid:hover {
-      transform: rotate(0deg) translateY(-5px) scale(1.02);
-      box-shadow: 0 10px 18px rgba(27, 36, 33, 0.18);
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 22px rgba(27, 36, 33, 0.18);
       z-index: 5;
     }
 
@@ -275,13 +274,13 @@
       border-radius: 6px;
       transform: rotate(1.8deg);
       box-shadow: 4px 4px 0 rgba(27, 36, 33, 0.2);
-      animation: polaroidSettleRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: polaroidSettleRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
     .tucked-photo:hover {
-      transform: rotate(0deg) translateY(-5px) scale(1.02);
-      box-shadow: 0 10px 18px rgba(27, 36, 33, 0.2);
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 22px rgba(27, 36, 33, 0.2);
       z-index: 5;
     }
 
@@ -350,7 +349,7 @@
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.25s ease;
     }
 
     .rail-link:hover {
@@ -366,7 +365,39 @@
       border-radius: 22px;
       padding: 2.25rem;
       box-shadow: 8px 8px 0 var(--line);
-      animation: paperSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      animation: paperSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    /* Intentional author nameplate at the top of the sheet */
+    .nameplate {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--line);
+      animation: paperSettle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    .nameplate-name {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--forest);
+      position: relative;
+      display: inline-block;
+    }
+
+    .nameplate-name::after {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 48%;
+      margin-top: 0.2rem;
+      background: var(--mustard);
+      border-radius: 2px;
     }
 
     .hero-banner {
@@ -377,10 +408,10 @@
       gap: 1.25rem;
       padding-bottom: 1.6rem;
       border-bottom: 2px dashed rgba(27, 36, 33, 0.25);
-      animation: paperSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+      animation: paperSettle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
     }
 
-    .hero-banner h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.02; }
+    .hero-banner h1 { font-size: clamp(2.3rem, 4.8vw, 3.65rem); line-height: 1.03; }
     .hero-banner h1 em { color: var(--terracotta); font-style: italic; }
 
     .hero-awards {
@@ -393,7 +424,7 @@
       color: var(--muted);
       border-right: 2px solid var(--mustard);
       padding-right: 0.75rem;
-      animation: slideInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+      animation: slideInRight 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
     }
 
     .jar-box {
@@ -407,11 +438,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      animation: paperSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+      animation: paperSettle 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
     }
 
-    .jar-text-anim { transition: opacity 0.25s ease, transform 0.25s ease; }
-    .jar-text-anim.swapping { opacity: 0; transform: translateY(6px); }
+    .jar-text-anim { transition: opacity 0.45s ease, transform 0.45s ease; }
+    .jar-text-anim.swapping { opacity: 0; transform: translateY(8px); }
 
     .quote-cite { display: block; margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); }
 
@@ -427,7 +458,7 @@
       box-shadow: 3px 3px 0 var(--line);
       text-decoration: none;
       display: inline-block;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
     }
 
     .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--line); }
@@ -454,7 +485,7 @@
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
-      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
 
     .chip:hover { transform: translateY(-2px); }
@@ -468,8 +499,7 @@
       border-radius: 14px;
       padding: 1.15rem;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .index-card:hover {
@@ -488,8 +518,8 @@
 
     .index-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
     .index-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .read-more { display: inline-block; margin-top: 0.7rem; font-size: 0.76rem; color: var(--forest); font-weight: 500; transition: transform 0.2s ease; }
-    .index-card:hover .read-more { transform: translateX(4px); }
+    .read-more { display: inline-block; margin-top: 0.7rem; font-size: 0.76rem; color: var(--forest); font-weight: 500; transition: transform 0.3s ease; }
+    .index-card:hover .read-more { transform: translateX(5px); }
 
     .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-top: 1rem; }
     .room-card {
@@ -497,7 +527,7 @@
       border: 2px solid var(--line);
       border-radius: 14px;
       padding: 1.15rem;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .room-card:hover { transform: translateY(-4px); box-shadow: 5px 6px 0 var(--line); }
     .room-card h3 { font-size: 1.05rem; margin: 0.3rem 0 0.65rem; color: var(--ink); }
@@ -518,7 +548,7 @@
       border-radius: 50%;
       border: 4px solid var(--forest);
       background: rgba(214, 159, 46, 0.25);
-      transition: transform 4s ease-in-out, border-color 1s ease;
+      transition: transform 4s ease-in-out, border-color 1.2s ease;
     }
 
     .ring.inhale { transform: scale(1.28); border-color: var(--terracotta); }
@@ -531,7 +561,7 @@
       background: var(--paper);
       text-align: center;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
     }
     .lang-tile:hover { transform: translateY(-4px) rotate(-1deg); background: var(--mustard); box-shadow: 4px 4px 0 var(--line); }
     .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.15rem; }
@@ -576,13 +606,13 @@
       background: #fffdf9;
       color: var(--ink);
       box-shadow: 3px 3px 0 var(--line);
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
     .myth-btn:hover:not(:disabled) { transform: translate(-2px, -3px); background: var(--paper-2); }
     .myth-btn:disabled { cursor: default; opacity: 0.88; }
-    .myth-btn.is-right { background: var(--forest); color: var(--paper); animation: popIn 0.3s ease; }
-    .myth-btn.is-wrong { background: var(--terracotta); color: #fff; animation: wiggle 0.35s ease; }
+    .myth-btn.is-right { background: var(--forest); color: var(--paper); animation: popIn 0.55s ease; }
+    .myth-btn.is-wrong { background: var(--terracotta); color: #fff; animation: wiggle 0.55s ease; }
 
     .myth-feedback {
       margin-top: 1.15rem;
@@ -593,7 +623,7 @@
       font-size: 0.9rem;
       line-height: 1.6;
       color: var(--muted);
-      animation: popIn 0.3s ease;
+      animation: popIn 0.55s ease;
     }
 
     .myth-feedback strong { color: var(--ink); }
@@ -622,10 +652,10 @@
       max-width: 640px;
       margin: 0 auto 2.25rem;
       min-height: 4.2rem;
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
-    .introspect-question.fading { opacity: 0; transform: translateY(10px); }
+    .introspect-question.fading { opacity: 0; transform: translateY(12px); }
 
     .introspect-btn {
       background: transparent;
@@ -637,7 +667,7 @@
       font-size: 0.8rem;
       letter-spacing: 0.06em;
       cursor: pointer;
-      transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      transition: background 0.45s ease, color 0.45s ease, transform 0.3s ease;
     }
 
     .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); transform: translateY(-2px); }
@@ -665,7 +695,7 @@
       padding: 1.25rem;
       cursor: pointer;
       position: relative;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
     }
 
     .hobby-card:hover {
@@ -680,7 +710,7 @@
     }
 
     .hobby-card.is-spinning {
-      animation: wiggle 0.25s ease infinite;
+      animation: wiggle 0.45s ease infinite;
       border-color: var(--terracotta);
     }
 
@@ -688,17 +718,14 @@
       font-size: 1.9rem;
       margin-bottom: 0.45rem;
       display: inline-block;
-      transition: transform 0.25s ease;
+      transition: transform 0.4s ease;
     }
 
     .hobby-card:hover .hobby-icon {
       transform: scale(1.18) rotate(8deg);
     }
 
-    .hobby-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.3rem;
-    }
+    .hobby-card h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
 
     .hobby-tag {
       font-size: 0.7rem;
@@ -720,7 +747,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      animation: popIn 0.35s ease;
+      animation: popIn 0.6s ease;
     }
 
     .hobby-spotlight p {
@@ -751,13 +778,13 @@
       background: #fffdf9;
       color: var(--ink);
       box-shadow: 10px 10px 0 var(--line);
-      animation: popIn 0.25s ease;
+      animation: popIn 0.4s ease;
     }
 
     dialog::backdrop { background: rgba(27, 36, 33, 0.55); }
 
     @media (prefers-reduced-motion: reduce) {
-      .specimen-rail, .sheet, .hero-banner, .jar-box, .polaroid, .tucked-photo, .stamp {
+      .specimen-rail, .sheet, .nameplate, .hero-banner, .hero-awards, .jar-box, .polaroid, .tucked-photo, .stamp {
         animation: none !important;
       }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -782,7 +809,6 @@
 
   <header class="ribbon">
     <div class="ribbon-brand">
-      <span>Aastha Shetty</span>
       <span class="ribbon-tag mono">Clinical Psychology &bull; Psychometrics &bull; Research</span>
     </div>
     <nav class="tabs" aria-label="Sections">
@@ -848,9 +874,13 @@
     </aside>
 
     <main class="sheet">
+      <div class="nameplate">
+        <div class="serif nameplate-name">Aastha Shetty</div>
+        <div class="mono" style="font-size: 0.78rem; color: var(--forest);">FIELD NOTEBOOK NO. 01 &bull; PSYCHOLOGY &amp; CARE</div>
+      </div>
+
       <div class="hero-banner">
         <div>
-          <div class="mono" style="font-size: 0.78rem; color: var(--forest); margin-bottom: 0.45rem;">FIELD NOTEBOOK NO. 01 &bull; PSYCHOLOGY &amp; CARE</div>
           <h1 class="serif">Clinical care, grounded in <em>evidence</em>.</h1>
         </div>
         <div class="hero-awards mono">
@@ -1095,7 +1125,6 @@
         </div>
       </section>
 
-      <!-- 06: Interactive Hobbies -->
       <section class="section-block reveal" id="hobbies">
         <div class="section-head">
           <span class="stamp mono">06</span>
@@ -1169,7 +1198,6 @@
   </dialog>
 
   <script>
-    // Scroll progress bar
     const scrollProgress = document.getElementById("scrollProgress");
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
@@ -1178,7 +1206,6 @@
       scrollProgress.style.width = `${pct}%`;
     });
 
-    // Scroll-triggered reveals
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -1193,7 +1220,6 @@
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    // Image fallbacks
     document.querySelectorAll(".portrait-img").forEach((img) => {
       const fallbacks = JSON.parse(img.dataset.fallbacks || "[]");
       let fbIndex = 0;
@@ -1204,7 +1230,6 @@
       });
     });
 
-    // Navigation tabs
     document.querySelectorAll(".tab-btn").forEach((b) => {
       b.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
@@ -1213,14 +1238,12 @@
       });
     });
 
-    // Copy email
     document.getElementById("copyMail").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText("aasthashetty84@gmail.com"); } catch (e) {}
       document.getElementById("copyState").textContent = "COPIED";
       setTimeout(() => (document.getElementById("copyState").textContent = "COPY"), 1800);
     });
 
-    // Reflection Jar with smooth swap animation
     const prompts = [
       { quote: "“The curious paradox is that when I accept myself just as I am, then I can change.”", author: "— Carl Rogers" },
       { quote: "“How do we measure empathy fatigue before burnout turns quiet?”", author: "— Field Note" },
@@ -1240,10 +1263,9 @@
         jarAuthor.textContent = prompts[pIdx].author;
         jarText.classList.remove("swapping");
         jarAuthor.classList.remove("swapping");
-      }, 220);
+      }, 360);
     });
 
-    // Research filters
     const cards = document.querySelectorAll("#researchCards .index-card");
     document.querySelectorAll("#filters .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -1256,13 +1278,12 @@
           if (show) {
             c.style.animation = "none";
             void c.offsetHeight;
-            c.style.animation = "popIn 0.28s ease";
+            c.style.animation = "popIn 0.55s ease";
           }
         });
       });
     });
 
-    // Research modal
     const modal = document.getElementById("noteModal");
     document.querySelectorAll("#researchCards .index-card").forEach((card) => {
       card.addEventListener("click", () => {
@@ -1273,7 +1294,6 @@
     });
     document.getElementById("closeModal").addEventListener("click", () => modal.close());
 
-    // 4-4 Breath Ring
     const ring = document.getElementById("ring");
     const ringText = document.getElementById("ringText");
     const ringBtn = document.getElementById("ringBtn");
@@ -1296,14 +1316,12 @@
       timer = setInterval(tick, 4000);
     });
 
-    // Language greetings
     document.querySelectorAll(".lang-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
         document.getElementById("greetOut").textContent = `${tile.querySelector("strong").textContent}: ${tile.dataset.greet}`;
       });
     });
 
-    // Myth or Psychology? Quiz
     const mythItems = [
       {
         statement: "“Humans only use 10% of their brains.”",
@@ -1382,7 +1400,6 @@
     });
     renderMyth();
 
-    // Introspection
     const introspectQuestions = [
       "“Are we truly free to become whoever we want to be?”",
       "“How much of who we are is shaped by our experiences?”",
@@ -1398,10 +1415,9 @@
         iIdx = (iIdx + 1) % introspectQuestions.length;
         introspectText.textContent = introspectQuestions[iIdx];
         introspectText.classList.remove("fading");
-      }, 420);
+      }, 750);
     });
 
-    // 06: Interactive Hobbies logic
     const hobbyData = {
       reading: {
         eyebrow: "Reading • Current Vibe",
@@ -1440,7 +1456,7 @@
       hobbyPrompt.textContent = info.mood;
       hobbySpot.style.animation = "none";
       void hobbySpot.offsetHeight;
-      hobbySpot.style.animation = "popIn 0.35s ease";
+      hobbySpot.style.animation = "popIn 0.6s ease";
     }
 
     hobbyCards.forEach((card) => {
@@ -1459,20 +1475,19 @@
         const randKey = keys[ticks % keys.length];
         hobbyCards.forEach((c) => c.classList.toggle("is-active", c.dataset.hobby === randKey));
         ticks++;
-        if (ticks >= 10) {
+        if (ticks >= 12) {
           clearInterval(spinInterval);
           hobbyCards.forEach((c) => c.classList.remove("is-spinning"));
           const winner = keys[Math.floor(Math.random() * keys.length)];
           selectHobby(winner);
           spinning = false;
         }
-      }, 95);
+      }, 150);
     });
 
-    // Replay entrance motion
     window.replayDeskMotion = () => {
       const targets = document.querySelectorAll(
-        ".specimen-rail, .sheet, .hero-banner, .hero-awards, .jar-box, .polaroid, .tucked-photo, .stamp"
+        ".specimen-rail, .sheet, .nameplate, .hero-banner, .hero-awards, .jar-box, .polaroid, .tucked-photo, .stamp"
       );
       targets.forEach((el) => {
         el.style.animation = "none";
