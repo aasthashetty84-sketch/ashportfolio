@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="4Y7qODP9ezeHuCoCS4rEuL3NYu0QfIItlyQR8flQmqg" />
+  <title>Clinical Psychology &bull; Psychometrics &bull; Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #f3ece0;
+      --paper-2: #e7dcc8;
+      --ink: #1b2421;
+      --muted: #52605a;
+      --terracotta: #c45d3b;
+      --forest: #24473b;
+      --mustard: #d69f2e;
+      --plum: #5b3b5c;
+      --line: #1b2421;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(27, 36, 33, 0.08) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .serif { font-family: "Fraunces", Georgia, serif; }
+    .mono { font-family: "IBM Plex Mono", monospace; }
+
+    @keyframes paperSettle {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes polaroidSettleLeft {
+      from { opacity: 0; transform: translateY(10px) rotate(-4.5deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-2deg); }
+    }
+
+    @keyframes polaroidSettleRight {
+      from { opacity: 0; transform: translateY(10px) rotate(4.2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(1.8deg); }
+    }
+
+    @keyframes stampPress {
+      0% { opacity: 0; transform: scale(1.1) rotate(-4deg); }
+      70% { opacity: 1; transform: scale(0.98) rotate(-1.5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+    }
+
+    .ribbon {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--forest);
+      color: var(--paper);
+      border-bottom: 2px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+    }
+
+    .ribbon-tag {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.6rem;
+      border: 1px dashed var(--mustard);
+      color: var(--mustard);
+      border-radius: 4px;
+      line-height: 1.2;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+
+    .stamp {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border: 1px dashed var(--mustard);
+      color: var(--mustard);
+      border-radius: 4px;
+      transform: rotate(-2deg);
+      animation: stampPress 0.55s ease-out both;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid rgba(243, 236, 224, 0.28);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px 999px 4px 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--mustard);
+      color: var(--ink);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .replay-btn {
+      background: rgba(243, 236, 224, 0.12);
+      color: var(--mustard);
+      border: 1px dashed rgba(214, 159, 46, 0.75);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.74rem;
+      transition: 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: var(--mustard);
+      color: var(--ink);
+      border-style: solid;
+    }
+
+    .desk {
+      max-width: 1220px;
+      margin: 1.75rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .specimen-rail {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 6px 6px 0 var(--line);
+      animation: paperSettle 0.55s ease-out both;
+    }
+
+    .photo-stack { position: relative; margin-bottom: 1.15rem; }
+
+    .polaroid {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      padding: 0.65rem 0.65rem 2.2rem;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      transform: rotate(-2deg);
+      animation: polaroidSettleLeft 0.55s ease-out 0.1s both;
+    }
+
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 78px;
+      height: 22px;
+      background: rgba(214, 159, 46, 0.65);
+      border: 1px solid rgba(27, 36, 33, 0.25);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 3px;
+      display: block;
+      background: var(--paper);
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 0.45rem;
+      left: 0.8rem;
+      right: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .tucked-photo {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      background: #fff;
+      padding: 0.55rem 0.55rem 1.85rem;
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      transform: rotate(1.8deg);
+      box-shadow: 4px 4px 0 rgba(27, 36, 33, 0.2);
+      animation: polaroidSettleRight 0.55s ease-out 0.18s both;
+    }
+
+    .tucked-photo img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 3px;
+      display: block;
+      background: var(--paper);
+    }
+
+    .tucked-caption {
+      position: absolute;
+      bottom: 0.35rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .about-rail {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .about-rail-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .about-rail p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+    .about-facts {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.79rem;
+      color: var(--ink);
+      border-top: 1px dashed rgba(27, 36, 33, 0.25);
+      padding-top: 0.55rem;
+    }
+
+    .rail-links { display: grid; gap: 0.5rem; margin-top: 0.85rem; }
+
+    .rail-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .rail-link:hover { background: var(--terracotta); color: #fff; transform: translateX(3px); }
+
+    .sheet {
+      background: #fffdf9;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 2.25rem;
+      box-shadow: 8px 8px 0 var(--line);
+      animation: paperSettle 0.55s ease-out 0.06s both;
+    }
+
+    .hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 2px dashed rgba(27, 36, 33, 0.25);
+      animation: paperSettle 0.55s ease-out 0.14s both;
+    }
+
+    .hero-banner h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.02; }
+    .hero-banner h1 em { color: var(--terracotta); font-style: italic; }
+
+    .hero-awards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: right;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+      border-right: 2px solid var(--mustard);
+      padding-right: 0.75rem;
+    }
+
+    .jar-box {
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      animation: paperSettle 0.55s ease-out 0.22s both;
+    }
+
+    .quote-cite { display: block; margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); }
+
+    .btn-ink {
+      background: var(--terracotta);
+      color: #fff;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--line);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+
+    .section-block {
+      margin-top: 2.6rem;
+      scroll-margin-top: 5rem;
+      animation: paperSettle 0.55s ease-out 0.28s both;
+    }
+
+    .section-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem; }
+    .section-head h2 { font-size: 1.85rem; }
+
+    .filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .chip.active { background: var(--forest); color: var(--paper); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+
+    .index-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .index-card:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--line); }
+
+    .index-card .kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .index-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .index-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .read-more { display: inline-block; margin-top: 0.7rem; font-size: 0.76rem; color: var(--forest); font-weight: 500; }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .room-card { background: var(--paper-2); border: 2px solid var(--line); border-radius: 14px; padding: 1.15rem; }
+    .room-card h3 { font-size: 1.05rem; margin: 0.3rem 0 0.65rem; color: var(--ink); }
+
+    .room-list { list-style: none; display: grid; gap: 0.5rem; font-size: 0.86rem; color: var(--ink); }
+    .room-list li { padding-left: 0.85rem; position: relative; line-height: 1.45; }
+    .room-list li::before { content: "•"; position: absolute; left: 0; color: var(--terracotta); font-weight: 700; }
+    .room-meta { display: block; font-size: 0.76rem; color: var(--muted); }
+    .room-desc { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.58; color: var(--muted); }
+
+    .play-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .play-box { background: var(--paper-2); border: 2px solid var(--line); border-radius: 14px; padding: 1.15rem; }
+    .ring-wrap { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+
+    .ring {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 4px solid var(--forest);
+      background: rgba(214, 159, 46, 0.25);
+      transition: transform 4s ease-in-out;
+    }
+
+    .ring.inhale { transform: scale(1.28); border-color: var(--terracotta); }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+    .lang-tile { border: 2px solid var(--line); border-radius: 12px; padding: 0.85rem; background: var(--paper); text-align: center; cursor: pointer; }
+    .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.15rem; }
+    .lang-tile span { font-size: 0.78rem; color: var(--muted); }
+
+    .myth-card { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 1.5rem; box-shadow: 6px 6px 0 var(--line); }
+
+    .myth-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px dashed rgba(27, 36, 33, 0.25);
+    }
+
+    .myth-score {
+      background: var(--mustard);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .myth-statement { font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.3; margin-bottom: 1.15rem; }
+    .myth-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .myth-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: #fffdf9;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--line);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .myth-btn:hover:not(:disabled) { transform: translate(-2px, -2px); background: var(--paper-2); }
+    .myth-btn:disabled { cursor: default; opacity: 0.85; }
+    .myth-btn.is-right { background: var(--forest); color: var(--paper); }
+    .myth-btn.is-wrong { background: var(--terracotta); color: #fff; }
+
+    .myth-feedback {
+      margin-top: 1.15rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fffdf9;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .myth-feedback strong { color: var(--ink); }
+
+    .introspect-panel {
+      background: var(--forest);
+      color: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 6px 6px 0 var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .introspect-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mustard); margin-bottom: 0.65rem; }
+    .introspect-sub { font-size: 0.9rem; color: rgba(243, 236, 224, 0.72); max-width: 440px; margin: 0 auto 2rem; line-height: 1.6; }
+
+    .introspect-question {
+      font-size: clamp(1.55rem, 3.3vw, 2.35rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.38;
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+      min-height: 4.2rem;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .introspect-question.fading { opacity: 0; transform: translateY(8px); }
+
+    .introspect-btn {
+      background: transparent;
+      color: var(--paper);
+      border: 1.5px solid rgba(243, 236, 224, 0.55);
+      border-radius: 999px;
+      padding: 0.68rem 1.45rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); }
+
+    dialog {
+      margin: auto;
+      max-width: 580px;
+      width: calc(100% - 2rem);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1.6rem;
+      background: #fffdf9;
+      color: var(--ink);
+      box-shadow: 10px 10px 0 var(--line);
+    }
+
+    dialog::backdrop { background: rgba(27, 36, 33, 0.55); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .specimen-rail, .sheet, .hero-banner, .jar-box, .section-block, .polaroid, .tucked-photo, .stamp {
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .desk { grid-template-columns: 1fr; }
+      .specimen-rail { position: static; }
+      .hero-awards {
+        text-align: left;
+        border-right: none;
+        border-left: 2px solid var(--mustard);
+        padding-right: 0;
+        padding-left: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ribbon">
+    <div class="ribbon-brand">
+      <span>Aastha Shetty</span>
+      <span class="ribbon-tag mono">Clinical Psychology &bull; Psychometrics &bull; Research</span>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab-btn active" data-jump="#top">Desk</button>
+      <button class="tab-btn" data-jump="#research">Research</button>
+      <button class="tab-btn" data-jump="#journey">Timeline</button>
+      <button class="tab-btn" data-jump="#playground">Mind Lab</button>
+      <button class="tab-btn" data-jump="#myth">Quiz</button>
+      <button class="tab-btn" data-jump="#introspection">Reflect</button>
+      <button class="tab-btn" data-jump="#contact">Say Hello</button>
+      <button class="replay-btn mono" type="button" id="replayMotionBtn" title="Replay opening settle animation">Replay Motion</button>
+    </nav>
+  </header>
+
+  <div class="desk" id="top">
+    <aside class="specimen-rail">
+      <div class="photo-stack">
+        <div class="polaroid">
+          <div class="tape"></div>
+          <img
+            class="portrait-img"
+            src="profile.jpg.jpeg"
+            alt="Aastha Shetty outdoors among trees"
+            data-fallbacks='["profile.jpg", "WhatsApp Image 2026-12-21 at 1.16.05 PM.jpeg", "file:///D:/Users/Dell/Desktop/profile.jpg.jpeg"]'
+          />
+          <div class="polaroid-caption mono">
+            <span>BENGALURU</span>
+            <span>M.SC. ’27</span>
+          </div>
+        </div>
+
+        <div class="tucked-photo">
+          <img
+            class="portrait-img"
+            src="Profile2.jpg"
+            alt="Aastha Shetty second portrait"
+            data-fallbacks='["profile2.jpg", "file:///D:/Users/Dell/Desktop/Profile2.jpg"]'
+          />
+          <div class="tucked-caption mono">
+            <span>SNAP 02</span>
+            <span>ARCHIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-rail">
+        <div class="about-rail-title mono">About Me</div>
+        <p>
+          M.Sc. Psychology student specialising in clinical psychology, with a strong foundation in research and psychometrics, built through hands-on work developing and standardising a psychological scale. Motivated by work where careful assessment and research shape compassionate care. Research interests include feminist psychology and the mental health effects of digital media. An eager learner and dependable collaborator, seeking psycho-oncology and clinical internships to build supervised practice and contribute to evidence-based mental health care.
+        </p>
+        <ul class="about-facts mono">
+          <li><strong>Focus:</strong> Psycho-Oncology and Clinical Psychology Internships</li>
+          <li><strong>Leadership:</strong> President, Literary Mavens (mLAC)</li>
+        </ul>
+      </div>
+
+      <div class="rail-links">
+        <a class="rail-link" href="mailto:aasthashetty84@gmail.com"><span>Email</span><span class="mono">↗</span></a>
+        <button class="rail-link" type="button" id="copyMail"><span>Copy Address</span><span class="mono" id="copyState">COPY</span></button>
+        <a class="rail-link" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="mono">@aastha_shetty2429</span></a>
+      </div>
+    </aside>
+
+    <main class="sheet">
+      <div class="hero-banner">
+        <div>
+          <div class="mono" style="font-size: 0.78rem; color: var(--forest); margin-bottom: 0.45rem;">FIELD NOTEBOOK NO. 01 &bull; PSYCHOLOGY &amp; CARE</div>
+          <h1 class="serif">Clinical care, grounded in <em>evidence</em>.</h1>
+        </div>
+        <div class="hero-awards mono">
+          <span>Best Poster Presentation - MHECON, NIMHANS '26</span>
+          <span>IISc Lake Symposium ’22</span>
+        </div>
+      </div>
+
+      <div class="jar-box">
+        <div>
+          <div class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta);">Reflection Jar</div>
+          <p id="jarText" class="serif" style="font-size: 1.2rem; margin-top: 0.2rem;">
+            “The curious paradox is that when I accept myself just as I am, then I can change.”
+          </p>
+          <span id="jarAuthor" class="mono quote-cite">— Carl Rogers</span>
+        </div>
+        <button type="button" class="btn-ink" id="drawPrompt">Draw a prompt</button>
+      </div>
+
+      <section class="section-block" id="research">
+        <div class="section-head">
+          <span class="stamp mono">01</span>
+          <h2 class="serif">Research Index Cards</h2>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 0.85rem;">Click any card to read the full abstract and methodology note.</p>
+
+        <div class="filter-row" id="filters">
+          <button class="chip active" data-f="all">All</button>
+          <button class="chip" data-f="scales">Scales &amp; Digital</button>
+          <button class="chip" data-f="care">Youth &amp; Care</button>
+          <button class="chip" data-f="gender">Feminist &amp; Social</button>
+        </div>
+
+        <div class="cards" id="researchCards">
+          <article
+            class="index-card"
+            data-f="care"
+            data-title="Emotional Regulation Through Collaborative Peer Comic-Strip Creation"
+            data-note="This study explored the effectiveness of collaborative peer comic-strip creation in improving emotional labelling and help-seeking attitudes among middle-school students. Using a mixed-methods pre-test–post-test design, it examined changes in emotional recognition, vocabulary and help-seeking across three sessions. Findings indicated improvements in emotional vocabulary and labelling, although changes in facial emotion recognition and help-seeking were limited."
+          >
+            <div class="kicker mono">Mixed-Methods &bull; MHECON</div>
+            <h3 class="serif">Emotional Regulation Through Collaborative Peer Comic-Strip Creation</h3>
+            <p>Mixed-methods pre-test–post-test study across three sessions; improved emotional vocabulary and labelling, with limited shifts in facial recognition or help-seeking.</p>
+            <span class="read-more mono">Read abstract &rarr;</span>
+          </article>
+
+          <article
+            class="index-card"
+            data-f="scales"
+            data-title="Development of the Empathy Fatigue in Doomscrolling Behaviour Scale"
+            data-note="This study focused on developing and standardising the Empathy Fatigue in Doomscrolling Behaviour (EF-DSB) Scale among young adults. Following expert review and pilot testing, a 42-item scale was developed to assess five dimensions of empathy fatigue associated with excessive negative news consumption. The scale demonstrated good internal consistency (Cronbach's α = .893), indicating promising preliminary reliability."
+          >
+            <div class="kicker mono">Psychometrics &bull; EF-DSB</div>
+            <h3 class="serif">Development of the Empathy Fatigue in Doomscrolling Behaviour Scale</h3>
+            <p>42-item, five-dimension scale for young adults after expert review and pilot testing; strong preliminary reliability (Cronbach’s α = .893).</p>
+            <span class="read-more mono">Read abstract &rarr;</span>
+          </article>
+
+          <article
+            class="index-card"
+            data-f="gender"
+            data-title="Transgender Attitudes and Intergroup Anxiety Among Nursing Students"
+            data-note="This study examines changes in attitudes towards transgender individuals and intergroup anxiety among cisgender nursing students following exposure to a documentary featuring a transgender person. Using a pre-test–post-test design, it investigates whether mediated contact influences attitudes and anxiety levels. The study also explores the relationship between parasocial interaction, intergroup anxiety and attitudes towards transgender individuals."
+          >
+            <div class="kicker mono">Mediated Contact</div>
+            <h3 class="serif">Transgender Attitudes and Intergroup Anxiety Among Nursing Students</h3>
+            <p>Pre-test–post-test study of documentary exposure among cisgender nursing students, examining parasocial interaction, intergroup anxiety, and attitudes.</p>
+            <span class="read-more mono">Read abstract &rarr;</span>
+          </article>
+
+          <article
+            class="index-card"
+            data-f="care"
+            data-title="Positive Affect, Negative Affect and Life Satisfaction Among PU and Undergraduate Students"
+            data-note="This study examined differences in positive affect, negative affect and life satisfaction between Pre-University and Undergraduate students. Using a comparative research design and independent-samples t-tests, it assessed whether academic level influenced emotional well-being. Findings revealed no statistically significant differences between the groups, suggesting comparable levels of emotional well-being and life satisfaction."
+          >
+            <div class="kicker mono">Comparative &bull; t-Test</div>
+            <h3 class="serif">Positive Affect, Negative Affect and Life Satisfaction Among PU and Undergraduate Students</h3>
+            <p>Compared Pre-University and Undergraduate students; independent-samples t-tests found no statistically significant differences in affect or life satisfaction.</p>
+            <span class="read-more mono">Read abstract &rarr;</span>
+          </article>
+
+          <article
+            class="index-card"
+            data-f="scales"
+            data-title="Big Five Personality Traits and Academic Procrastination"
+            data-note="This study investigated the predictive role of the Big Five personality traits in passive and active academic procrastination among undergraduate students. Using standardised personality and procrastination measures, multiple regression analyses identified conscientiousness and neuroticism as significant predictors of passive procrastination, while openness to experience positively predicted active procrastination. The findings highlight the importance of understanding individual personality differences when addressing academic procrastination."
+          >
+            <div class="kicker mono">Multiple Regression</div>
+            <h3 class="serif">Big Five Personality Traits and Academic Procrastination</h3>
+            <p>Conscientiousness and neuroticism predicted passive procrastination; openness to experience positively predicted active procrastination in undergraduates.</p>
+            <span class="read-more mono">Read abstract &rarr;</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="journey">
+        <div class="section-head">
+          <span class="stamp mono">02</span>
+          <h2 class="serif">Pathway, Workshops &amp; Rooms</h2>
+        </div>
+
+        <div class="cards">
+          <div class="index-card">
+            <div class="kicker mono">2025 – 2027</div>
+            <h3 class="serif">M.Sc. Psychology</h3>
+            <p>Surana College — Specialising in Clinical Psychology.</p>
+          </div>
+          <div class="index-card">
+            <div class="kicker mono">2024 – 2025</div>
+            <h3 class="serif">MediBuddy (NATS)</h3>
+            <p>One-year internship in the operations of an insurance-based company under a Government Skill Development Scheme.</p>
+          </div>
+          <div class="index-card">
+            <div class="kicker mono">2022 – 2024</div>
+            <h3 class="serif">B.Sc. Psych &amp; Zoology</h3>
+            <p>mLAC — President, Literary Mavens; organised Kairos Fest (2024).</p>
+          </div>
+        </div>
+
+        <div class="rooms-grid">
+          <article class="room-card">
+            <span class="stamp mono">FACILITATION</span>
+            <h3 class="serif">School &amp; Educator Work</h3>
+            <ul class="room-list">
+              <li>
+                <strong>Pause and Respond</strong>
+                <span class="room-meta">6-session emotional regulation module for teachers &bull; SBS School, Kengeri</span>
+                <p class="room-desc">
+                  The module aimed to enhance teachers’ emotional regulation skills by developing emotional awareness, identifying personal triggers, and encouraging constructive responses to challenging situations. It focused on understanding the relationship between situations, thoughts, emotions, and behaviour; practising breathing and attentional techniques; applying cognitive reappraisal; distinguishing healthy regulation from suppression, faking, and masking; and using these skills in classroom and workplace situations. Participants were also encouraged to develop individual emotional regulation action plans.
+                </p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="room-card">
+            <span class="stamp mono">CONFERENCES</span>
+            <h3 class="serif">Clinical &amp; Mental Health</h3>
+            <ul class="room-list">
+              <li>Clinical Neuropsychology &amp; Cognitive Neuroscience <span class="room-meta">NIMHANS, 2026</span></li>
+              <li>Beyond the Diagnosis: Uro-Oncology <span class="room-meta">Sri Shankara Cancer Hospital</span></li>
+              <li>Mental Health in a Changing India <span class="room-meta">Ramanujan College</span></li>
+              <li>Rehab to Recovery <span class="room-meta">Richmond Fellowship</span></li>
+            </ul>
+          </article>
+
+          <article class="room-card">
+            <span class="stamp mono">PRIMERS &amp; CIVIC</span>
+            <h3 class="serif">Outreach &amp; Symposia</h3>
+            <ul class="room-list">
+              <li>Suicide Prevention Gatekeeper Primer</li>
+              <li>Autism Inclusion <span class="room-meta">Christ University</span></li>
+              <li>Climate Action Workshop <span class="room-meta">CEE</span></li>
+              <li>Youth Parliament for LiFE &amp; Mission LiFE Ambassador <span class="room-meta">2023</span></li>
+              <li>IISc Lake Symposium Poster <span class="room-meta">2022</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="playground">
+        <div class="section-head">
+          <span class="stamp mono">03</span>
+          <h2 class="serif">Mind Lab &amp; Tongues</h2>
+        </div>
+
+        <div class="play-grid">
+          <div class="play-box">
+            <div class="mono" style="font-size: 0.74rem; color: var(--terracotta);">4–4 BREATH RING</div>
+            <div class="ring-wrap">
+              <div class="ring" id="ring"></div>
+              <div>
+                <div id="ringText" style="font-weight: 600;">Pause &amp; Respond</div>
+                <button type="button" class="chip" id="ringBtn" style="margin-top: 0.4rem;">Start cycle</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="play-box">
+            <div class="mono" style="font-size: 0.74rem; color: var(--forest);">WORKING STYLE</div>
+            <p style="font-size: 0.9rem; margin-top: 0.45rem;">
+              Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
+            </p>
+          </div>
+        </div>
+
+        <div class="lang-grid" style="margin-top: 1rem;">
+          <div class="lang-tile" data-greet="Namaste — Native"><strong>Hindi</strong><span>Native</span></div>
+          <div class="lang-tile" data-greet="Hello — Fluent"><strong>English</strong><span>Fluent</span></div>
+          <div class="lang-tile" data-greet="Namaskara — Fluent"><strong>Kannada</strong><span>Fluent</span></div>
+          <div class="lang-tile" data-greet="Namaskara — Fluent"><strong>Tulu</strong><span>Fluent</span></div>
+          <div class="lang-tile" data-greet="Namaskaram — Intermediate"><strong>Telugu</strong><span>Intermediate</span></div>
+          <div class="lang-tile" data-greet="Kem cho — Intermediate"><strong>Gujarati</strong><span>Intermediate</span></div>
+        </div>
+        <p id="greetOut" class="mono" style="font-size: 0.82rem; color: var(--plum); margin-top: 0.6rem;">Tap any language tile for a greeting.</p>
+      </section>
+
+      <section class="section-block" id="myth">
+        <div class="section-head">
+          <span class="stamp mono">04</span>
+          <h2 class="serif">Myth or Psychology?</h2>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
+          <strong>Challenge what you think you know.</strong> Explore common beliefs about the human mind and see what psychological research actually says.
+        </p>
+
+        <div class="myth-card">
+          <div class="myth-top mono">
+            <span id="mythProgress" style="font-size: 0.78rem; color: var(--muted);">QUESTION 1 OF 5</span>
+            <span id="mythScore" class="myth-score">SCORE: 0 / 0</span>
+          </div>
+
+          <p id="mythStatement" class="serif myth-statement">“Humans only use 10% of their brains.”</p>
+
+          <div class="myth-actions">
+            <button type="button" class="myth-btn" id="btnMyth">Myth</button>
+            <button type="button" class="myth-btn" id="btnFact">Fact</button>
+          </div>
+
+          <div id="mythFeedback" class="myth-feedback" hidden>
+            <p id="mythExplain"></p>
+            <button type="button" class="btn-ink" id="mythNext" style="margin-top: 0.85rem;">Next statement &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="introspection">
+        <div class="section-head">
+          <span class="stamp mono">05</span>
+          <h2 class="serif">A Moment of Introspection</h2>
+        </div>
+
+        <div class="introspect-panel">
+          <div class="introspect-eyebrow mono">Pause &bull; Reflect &bull; Question</div>
+          <p class="introspect-sub">
+            Not every question needs an immediate answer. Some are simply meant to sit with.
+          </p>
+          <p id="introspectText" class="serif introspect-question">
+            “Are we truly free to become whoever we want to be?”
+          </p>
+          <button type="button" class="introspect-btn" id="introspectBtn">Give me a question</button>
+        </div>
+      </section>
+
+      <section class="section-block" id="contact">
+        <div class="jar-box" style="margin-bottom: 0;">
+          <div>
+            <h2 class="serif" style="font-size: 1.65rem;">Open to Clinical and Psycho-Oncology Internships</h2>
+            <p class="mono" style="font-size: 0.85rem; color: var(--muted);">aasthashetty84@gmail.com</p>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a class="btn-ink" href="mailto:aasthashetty84@gmail.com">Send Email</a>
+            <a class="chip" style="padding: 0.58rem 1rem;" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="noteModal">
+    <div class="mono" style="font-size: 0.72rem; color: var(--terracotta);">Research Highlights</div>
+    <h3 id="modalTitle" class="serif" style="font-size: 1.55rem; margin: 0.35rem 0 0.65rem;"></h3>
+    <p id="modalBody" style="color: var(--muted); line-height: 1.65;"></p>
+    <button type="button" class="btn-ink" id="closeModal" style="margin-top: 1.2rem;">Close</button>
+  </dialog>
+
+  <script>
+    document.querySelectorAll(".portrait-img").forEach((img) => {
+      const fallbacks = JSON.parse(img.dataset.fallbacks || "[]");
+      let fbIndex = 0;
+      img.addEventListener("error", () => {
+        if (fbIndex < fallbacks.length) {
+          img.src = fallbacks[fbIndex++];
+        }
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("copyMail").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("aasthashetty84@gmail.com"); } catch (e) {}
+      document.getElementById("copyState").textContent = "COPIED";
+      setTimeout(() => (document.getElementById("copyState").textContent = "COPY"), 1800);
+    });
+
+    const prompts = [
+      { quote: "“The curious paradox is that when I accept myself just as I am, then I can change.”", author: "— Carl Rogers" },
+      { quote: "“How do we measure empathy fatigue before burnout turns quiet?”", author: "— Field Note" },
+      { quote: "“What changes in a classroom when teachers practice naming emotions first?”", author: "— Field Note" },
+      { quote: "“Where does feminist psychology ask harder questions of clinical care?”", author: "— Field Note" },
+      { quote: "“Which small boundary protects both attention and warmth today?”", author: "— Field Note" }
+    ];
+    let pIdx = 0;
+    document.getElementById("drawPrompt").addEventListener("click", () => {
+      pIdx = (pIdx + 1) % prompts.length;
+      document.getElementById("jarText").textContent = prompts[pIdx].quote;
+      document.getElementById("jarAuthor").textContent = prompts[pIdx].author;
+    });
+
+    const cards = document.querySelectorAll("#researchCards .index-card");
+    document.querySelectorAll("#filters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const f = chip.dataset.f;
+        cards.forEach((c) => (c.style.display = f === "all" || c.dataset.f === f ? "block" : "none"));
+      });
+    });
+
+    const modal = document.getElementById("noteModal");
+    document.querySelectorAll("#researchCards .index-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.getElementById("modalTitle").textContent = card.dataset.title;
+        document.getElementById("modalBody").textContent = card.dataset.note;
+        modal.showModal();
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+
+    const ring = document.getElementById("ring");
+    const ringText = document.getElementById("ringText");
+    const ringBtn = document.getElementById("ringBtn");
+    let timer = null, step = true;
+    ringBtn.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer); timer = null;
+        ring.classList.remove("inhale");
+        ringText.textContent = "Pause & Respond";
+        ringBtn.textContent = "Start cycle";
+        return;
+      }
+      ringBtn.textContent = "Stop";
+      const tick = () => {
+        ring.classList.toggle("inhale", step);
+        ringText.textContent = step ? "Inhale (4s)" : "Exhale (4s)";
+        step = !step;
+      };
+      tick();
+      timer = setInterval(tick, 4000);
+    });
+
+    document.querySelectorAll(".lang-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.getElementById("greetOut").textContent = `${tile.querySelector("strong").textContent}: ${tile.dataset.greet}`;
+      });
+    });
+
+    const mythItems = [
+      {
+        statement: "“Humans only use 10% of their brains.”",
+        answer: "myth",
+        explanation: "Neuroimaging shows that virtually all regions of the brain have known functions and are active over the course of a day—even during sleep."
+      },
+      {
+        statement: "“Multitasking makes us more productive.”",
+        answer: "myth",
+        explanation: "What feels like multitasking is usually rapid task-switching, which tends to reduce accuracy, slow performance, and increase cognitive fatigue."
+      },
+      {
+        statement: "“Body language reveals everything a person is thinking.”",
+        answer: "myth",
+        explanation: "Nonverbal cues are heavily shaped by context, culture, and individual baselines—no single gesture reliably decodes a person’s thoughts."
+      },
+      {
+        statement: "“Memories work like recordings of past events.”",
+        answer: "myth",
+        explanation: "Memory is reconstructive rather than playback: each time we recall an event, details can be shaped by new information, emotion, and expectations."
+      },
+      {
+        statement: "“People learn best when teaching matches their learning style.”",
+        answer: "myth",
+        explanation: "While people have preferences, controlled research has generally found little evidence that matching instruction strictly to a 'learning style' improves outcomes."
+      }
+    ];
+
+    let mIdx = 0, mScore = 0, mAnswered = 0;
+    const mythProgress = document.getElementById("mythProgress");
+    const mythScoreEl = document.getElementById("mythScore");
+    const mythStatement = document.getElementById("mythStatement");
+    const btnMyth = document.getElementById("btnMyth");
+    const btnFact = document.getElementById("btnFact");
+    const mythFeedback = document.getElementById("mythFeedback");
+    const mythExplain = document.getElementById("mythExplain");
+    const mythNext = document.getElementById("mythNext");
+
+    function renderMyth() {
+      const item = mythItems[mIdx];
+      mythProgress.textContent = `QUESTION ${mIdx + 1} OF ${mythItems.length}`;
+      mythScoreEl.textContent = `SCORE: ${mScore} / ${mAnswered}`;
+      mythStatement.textContent = item.statement;
+      btnMyth.disabled = false;
+      btnFact.disabled = false;
+      btnMyth.className = "myth-btn";
+      btnFact.className = "myth-btn";
+      mythFeedback.hidden = true;
+      mythNext.textContent = mIdx === mythItems.length - 1 ? "Play again ↻" : "Next statement →";
+    }
+
+    function answerMyth(choice) {
+      const item = mythItems[mIdx];
+      const correct = choice === item.answer;
+      mAnswered++;
+      if (correct) mScore++;
+      btnMyth.disabled = true;
+      btnFact.disabled = true;
+      const chosenBtn = choice === "myth" ? btnMyth : btnFact;
+      chosenBtn.classList.add(correct ? "is-right" : "is-wrong");
+      const label = item.answer === "myth" ? "Myth" : "Fact";
+      mythExplain.innerHTML = `<strong>${correct ? "Spot on!" : "Not quite."} It’s a ${label}.</strong> ${item.explanation}`;
+      mythScoreEl.textContent = `SCORE: ${mScore} / ${mAnswered}`;
+      mythFeedback.hidden = false;
+    }
+
+    btnMyth.addEventListener("click", () => answerMyth("myth"));
+    btnFact.addEventListener("click", () => answerMyth("fact"));
+    mythNext.addEventListener("click", () => {
+      if (mIdx === mythItems.length - 1) {
+        mIdx = 0; mScore = 0; mAnswered = 0;
+      } else {
+        mIdx++;
+      }
+      renderMyth();
+    });
+    renderMyth();
+
+    const introspectQuestions = [
+      "“Are we truly free to become whoever we want to be?”",
+      "“How much of who we are is shaped by our experiences?”",
+      "“Can we ever truly understand another person’s reality?”",
+      "“Do we find meaning in life, or create it ourselves?”",
+      "“Is knowing yourself the same as understanding yourself?”"
+    ];
+    let iIdx = 0;
+    const introspectText = document.getElementById("introspectText");
+    document.getElementById("introspectBtn").addEventListener("click", () => {
+      introspectText.classList.add("fading");
+      setTimeout(() => {
+        iIdx = (iIdx + 1) % introspectQuestions.length;
+        introspectText.textContent = introspectQuestions[iIdx];
+        introspectText.classList.remove("fading");
+      }, 420);
+    });
+
+    window.replayDeskMotion = () => {
+      const targets = document.querySelectorAll(
+        ".specimen-rail, .sheet, .hero-banner, .jar-box, .section-block, .polaroid, .tucked-photo, .stamp"
+      );
+      targets.forEach((el) => {
+        el.style.animation = "none";
+        void el.offsetHeight;
+        el.style.animation = "";
+      });
+    };
+
+    document.getElementById("replayMotionBtn")?.addEventListener("click", () => {
+      window.replayDeskMotion();
+    });
+  </script>
+</body>
+</html>
