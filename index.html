@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script async src="https://www.googletagmanager.com/gtag/js?id=G-76RY7LHYSG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-76RY7LHYSG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  gtag('config', 'G-76RY7LHYSG');
-</script>
+    gtag('config', 'G-76RY7LHYSG');
+
+    function trackGA4Event(eventName, params = {}) {
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, params);
+      }
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="4Y7qODP9ezeHuCoCS4rEuL3NYu0QfIItlyQR8flQmqg" />
   <title>Aastha Shetty — Clinical Psychology &bull; Psychometrics &bull; Research</title>
-  <meta name="description" content="Explore Aastha Shetty's clinical psychology portfolio, featuring psychological research, psychometrics, academic projects and insights into human behaviour.">
-<meta property="og:title" content="Aastha Shetty | Clinical Psychology Portfolio">
-<meta property="og:description" content="Explore clinical psychology, psychological research, psychometrics and academic projects.">
-<meta property="og:type" content="website">
+  <meta name="description" content="Explore Aastha Shetty's clinical psychology portfolio, featuring psychological research, psychometrics, academic projects and insights into human behaviour." />
+  <meta property="og:title" content="Aastha Shetty | Clinical Psychology Portfolio" />
+  <meta property="og:description" content="Explore clinical psychology, psychological research, psychometrics and academic projects." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -380,7 +386,6 @@
       animation: paperSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
-    /* Intentional author nameplate at the top of the sheet */
     .nameplate {
       display: flex;
       flex-wrap: wrap;
@@ -565,6 +570,30 @@
 
     .ring.inhale { transform: scale(1.28); border-color: var(--terracotta); }
 
+    .breath-quote-box {
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .breath-quote-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .breath-quote-text {
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
     .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
     .lang-tile {
       border: 2px solid var(--line);
@@ -684,7 +713,7 @@
 
     .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); transform: translateY(-2px); }
 
-    /* 06: Interactive Hobbies Section */
+    /* Get to Know Me — Hobbies Section */
     .hobbies-bar {
       display: flex;
       flex-wrap: wrap;
@@ -747,26 +776,59 @@
       font-weight: 700;
     }
 
+    .hobby-card-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      line-height: 1.45;
+    }
+
     .hobby-spotlight {
       margin-top: 1.15rem;
       background: var(--paper-2);
       border: 2px solid var(--line);
+      border-left: 6px solid var(--terracotta);
       border-radius: 16px;
       padding: 1.2rem 1.35rem;
       box-shadow: 4px 4px 0 var(--line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 1rem;
       animation: popIn 0.6s ease;
     }
 
+    .hobby-spotlight-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hobby-expanded-badge {
+      background: var(--terracotta);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
     .hobby-spotlight p {
-      font-size: 0.92rem;
-      line-height: 1.58;
+      font-size: 0.95rem;
+      line-height: 1.6;
       color: var(--ink);
-      margin-top: 0.3rem;
+      margin-top: 0.4rem;
+      max-width: 68ch;
+    }
+
+    .hobby-spotlight-side {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .hobby-meta-pill {
@@ -827,7 +889,8 @@
       <button class="tab-btn active" data-jump="#top">Desk</button>
       <button class="tab-btn" data-jump="#research">Research</button>
       <button class="tab-btn" data-jump="#journey">Timeline</button>
-      <button class="tab-btn" data-jump="#playground">Mind Lab</button>
+      <button class="tab-btn" data-jump="#breathing">Breathing</button>
+      <button class="tab-btn" data-jump="#playground">Tongues</button>
       <button class="tab-btn" data-jump="#myth">Quiz</button>
       <button class="tab-btn" data-jump="#introspection">Reflect</button>
       <button class="tab-btn" data-jump="#hobbies">Hobbies</button>
@@ -879,9 +942,9 @@
       </div>
 
       <div class="rail-links">
-        <a class="rail-link" href="mailto:aasthashetty84@gmail.com"><span>Email</span><span class="mono">↗</span></a>
+        <a class="rail-link" href="mailto:aasthashetty84@gmail.com" onclick="trackGA4Event('contact_click', { method: 'email', location: 'rail' })"><span>Email</span><span class="mono">↗</span></a>
         <button class="rail-link" type="button" id="copyMail"><span>Copy Address</span><span class="mono" id="copyState">COPY</span></button>
-        <a class="rail-link" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="mono">@aastha_shetty2429</span></a>
+        <a class="rail-link" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer" onclick="trackGA4Event('contact_click', { method: 'instagram', location: 'rail' })"><span>Instagram</span><span class="mono">@aastha_shetty2429</span></a>
       </div>
     </aside>
 
@@ -1053,10 +1116,18 @@
         </div>
       </section>
 
-      <section class="section-block reveal" id="playground">
+      <!-- DEDICATED BREATHING EXERCISE SECTION -->
+      <section class="section-block reveal" id="breathing">
         <div class="section-head">
           <span class="stamp mono">03</span>
-          <h2 class="serif">Mind Lab &amp; Tongues</h2>
+          <h2 class="serif">Breathing Exercise</h2>
+        </div>
+
+        <div class="breath-quote-box">
+          <div class="breath-quote-label mono">Quiet Reset</div>
+          <p class="serif breath-quote-text">
+            “A slow, unhurried breath creates space between what happens around you and how you respond within.”
+          </p>
         </div>
 
         <div class="play-grid">
@@ -1066,20 +1137,29 @@
               <div class="ring" id="ring"></div>
               <div>
                 <div id="ringText" style="font-weight: 600;">Pause &amp; Respond</div>
-                <button type="button" class="chip" id="ringBtn" style="margin-top: 0.4rem;">Start cycle</button>
+                <div id="breathCycles" class="mono" style="font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem;">Cycles: 0</div>
+                <button type="button" class="chip" id="ringBtn" style="margin-top: 0.45rem;">Start cycle</button>
               </div>
             </div>
           </div>
 
           <div class="play-box">
-            <div class="mono" style="font-size: 0.74rem; color: var(--forest);">WORKING STYLE</div>
+            <div class="mono" style="font-size: 0.74rem; color: var(--forest);">WORKING STYLE &amp; PACING</div>
             <p style="font-size: 0.9rem; margin-top: 0.45rem;">
               Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
             </p>
           </div>
         </div>
+      </section>
 
-        <div class="lang-grid" style="margin-top: 1rem;">
+      <!-- LANGUAGES SECTION -->
+      <section class="section-block reveal" id="playground">
+        <div class="section-head">
+          <span class="stamp mono">04</span>
+          <h2 class="serif">Tongues</h2>
+        </div>
+
+        <div class="lang-grid">
           <div class="lang-tile" data-greet="Namaste — Native"><strong>Hindi</strong><span>Native</span></div>
           <div class="lang-tile" data-greet="Hello — Fluent"><strong>English</strong><span>Fluent</span></div>
           <div class="lang-tile" data-greet="Namaskara — Fluent"><strong>Kannada</strong><span>Fluent</span></div>
@@ -1092,7 +1172,7 @@
 
       <section class="section-block reveal" id="myth">
         <div class="section-head">
-          <span class="stamp mono">04</span>
+          <span class="stamp mono">05</span>
           <h2 class="serif">Myth or Psychology?</h2>
         </div>
         <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
@@ -1121,7 +1201,7 @@
 
       <section class="section-block reveal" id="introspection">
         <div class="section-head">
-          <span class="stamp mono">05</span>
+          <span class="stamp mono">06</span>
           <h2 class="serif">A Moment of Introspection</h2>
         </div>
 
@@ -1137,53 +1217,64 @@
         </div>
       </section>
 
+      <!-- GET TO KNOW ME — HOBBIES SECTION -->
       <section class="section-block reveal" id="hobbies">
         <div class="section-head">
-          <span class="stamp mono">06</span>
-          <h2 class="serif">After Hours &mdash; Hobbies</h2>
+          <span class="stamp mono">07</span>
+          <h2 class="serif">Get to Know Me</h2>
         </div>
 
         <div class="hobbies-bar">
           <p style="font-size: 0.92rem; color: var(--muted);">
-            Tap any tile to peek behind the notebook—or spin the mood picker to choose tonight’s unwind activity.
+            Click a hobby card to expand a personal note—or spin the mood picker to choose tonight’s unwind activity.
           </p>
           <button type="button" class="btn-ink" id="spinHobbyBtn">Spin Tonight’s Mood &#10227;</button>
         </div>
 
         <div class="hobbies-grid" id="hobbyGrid">
-          <article class="hobby-card is-active" data-hobby="reading">
+          <article class="hobby-card is-active" data-hobby="pages" aria-expanded="true">
             <span class="hobby-icon" aria-hidden="true">&#128214;</span>
-            <h3 class="serif">Reading</h3>
-            <span class="hobby-tag mono">Stories &amp; Pages</span>
+            <h3 class="serif">Between the Pages</h3>
+            <span class="hobby-tag mono">Expanded</span>
+            <p class="hobby-card-sub">Favourite genres, books you've enjoyed, and what you like about reading.</p>
           </article>
 
-          <article class="hobby-card" data-hobby="movies">
+          <article class="hobby-card" data-hobby="screen" aria-expanded="false">
             <span class="hobby-icon" aria-hidden="true">&#127916;</span>
-            <h3 class="serif">Watching Movies</h3>
-            <span class="hobby-tag mono">Cinema &amp; Themes</span>
+            <h3 class="serif">Stories on Screen</h3>
+            <span class="hobby-tag mono">Click to expand</span>
+            <p class="hobby-card-sub">Favourite films, genres, directors, or characters.</p>
           </article>
 
-          <article class="hobby-card" data-hobby="cooking">
+          <article class="hobby-card" data-hobby="kitchen" aria-expanded="false">
             <span class="hobby-icon" aria-hidden="true">&#127859;</span>
-            <h3 class="serif">Cooking</h3>
-            <span class="hobby-tag mono">Comfort &amp; Spice</span>
+            <h3 class="serif">A Little Experimentation</h3>
+            <span class="hobby-tag mono">Click to expand</span>
+            <p class="hobby-card-sub">What you enjoy cooking, favourite dishes, or a recipe you've tried.</p>
           </article>
 
-          <article class="hobby-card" data-hobby="craft">
+          <article class="hobby-card" data-hobby="hand" aria-expanded="false">
             <span class="hobby-icon" aria-hidden="true">&#9986;&#65039;</span>
-            <h3 class="serif">Craft</h3>
-            <span class="hobby-tag mono">Hands-On Making</span>
+            <h3 class="serif">Made by Hand</h3>
+            <span class="hobby-tag mono">Click to expand</span>
+            <p class="hobby-card-sub">Crafts you've tried, things you've created, or projects you'd like to attempt.</p>
           </article>
         </div>
 
         <div class="hobby-spotlight" id="hobbySpotlight">
           <div>
-            <div class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta);" id="hobbySpotEyebrow">Reading &bull; Current Vibe</div>
+            <div class="hobby-spotlight-head">
+              <span class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;" id="hobbySpotEyebrow">Between the Pages &bull; Personal Note</span>
+              <span class="hobby-expanded-badge mono" id="hobbyExpandedBadge">Expanded</span>
+            </div>
             <p id="hobbySpotText">
-              Curled up with fiction, essays, or literary classics—highlighting lines that linger and collecting new perspectives one chapter at a time.
+              I love stories that make me pause and think. Psychological fiction and stories about human behaviour particularly catch my attention.
             </p>
           </div>
-          <span class="hobby-meta-pill mono" id="hobbySpotPrompt">Mood: Quiet &amp; Curious</span>
+          <div class="hobby-spotlight-side">
+            <span class="hobby-meta-pill mono" id="hobbySpotPrompt">Mood: Quiet &amp; Curious</span>
+            <button type="button" class="chip" id="toggleNoteBtn">Collapse note</button>
+          </div>
         </div>
       </section>
 
@@ -1194,8 +1285,8 @@
             <p class="mono" style="font-size: 0.85rem; color: var(--muted);">aasthashetty84@gmail.com</p>
           </div>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-            <a class="btn-ink" href="mailto:aasthashetty84@gmail.com">Send Email</a>
-            <a class="chip" style="padding: 0.58rem 1rem;" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a class="btn-ink" href="mailto:aasthashetty84@gmail.com" onclick="trackGA4Event('contact_click', { method: 'email', location: 'contact_banner' })">Send Email</a>
+            <a class="chip" style="padding: 0.58rem 1rem;" href="https://www.instagram.com/aastha_shetty2429?bqrl=c2J2Y2M4bTZtc2tl" target="_blank" rel="noopener noreferrer" onclick="trackGA4Event('contact_click', { method: 'instagram', location: 'contact_banner' })">Instagram ↗</a>
           </div>
         </div>
       </section>
@@ -1246,12 +1337,15 @@
       b.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        document.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: "smooth" });
+        const target = b.dataset.jump;
+        trackGA4Event("nav_tab_click", { section: target });
+        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
       });
     });
 
     document.getElementById("copyMail").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText("aasthashetty84@gmail.com"); } catch (e) {}
+      trackGA4Event("contact_click", { method: "copy_email", location: "rail" });
       document.getElementById("copyState").textContent = "COPIED";
       setTimeout(() => (document.getElementById("copyState").textContent = "COPY"), 1800);
     });
@@ -1275,6 +1369,7 @@
         jarAuthor.textContent = prompts[pIdx].author;
         jarText.classList.remove("swapping");
         jarAuthor.classList.remove("swapping");
+        trackGA4Event("reflection_prompt_drawn", { prompt_index: pIdx });
       }, 360);
     });
 
@@ -1284,6 +1379,7 @@
         document.querySelectorAll("#filters .chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         const f = chip.dataset.f;
+        trackGA4Event("research_filter_select", { filter: f });
         cards.forEach((c) => {
           const show = f === "all" || c.dataset.f === f;
           c.style.display = show ? "block" : "none";
@@ -1301,6 +1397,7 @@
       card.addEventListener("click", () => {
         document.getElementById("modalTitle").textContent = card.dataset.title;
         document.getElementById("modalBody").textContent = card.dataset.note;
+        trackGA4Event("research_abstract_open", { title: card.dataset.title, category: card.dataset.f });
         modal.showModal();
       });
     });
@@ -1309,19 +1406,28 @@
     const ring = document.getElementById("ring");
     const ringText = document.getElementById("ringText");
     const ringBtn = document.getElementById("ringBtn");
-    let timer = null, step = true;
+    const breathCyclesEl = document.getElementById("breathCycles");
+    let timer = null, step = true, halfSteps = 0, cycles = 0;
     ringBtn.addEventListener("click", () => {
       if (timer) {
         clearInterval(timer); timer = null;
         ring.classList.remove("inhale");
         ringText.textContent = "Pause & Respond";
         ringBtn.textContent = "Start cycle";
+        trackGA4Event("breathing_cycle_stop", { cycles });
         return;
       }
       ringBtn.textContent = "Stop";
+      trackGA4Event("breathing_cycle_start");
       const tick = () => {
         ring.classList.toggle("inhale", step);
         ringText.textContent = step ? "Inhale (4s)" : "Exhale (4s)";
+        if (!step) {
+          halfSteps++;
+          cycles = halfSteps;
+          breathCyclesEl.textContent = `Cycles: ${cycles}`;
+          trackGA4Event("breathing_cycle_complete", { cycles });
+        }
         step = !step;
       };
       tick();
@@ -1330,7 +1436,9 @@
 
     document.querySelectorAll(".lang-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
-        document.getElementById("greetOut").textContent = `${tile.querySelector("strong").textContent}: ${tile.dataset.greet}`;
+        const lang = tile.querySelector("strong").textContent;
+        document.getElementById("greetOut").textContent = `${lang}: ${tile.dataset.greet}`;
+        trackGA4Event("language_tile_click", { language: lang });
       });
     });
 
@@ -1398,6 +1506,7 @@
       mythExplain.innerHTML = `<strong>${correct ? "Spot on!" : "Not quite."} It’s a ${label}.</strong> ${item.explanation}`;
       mythScoreEl.textContent = `SCORE: ${mScore} / ${mAnswered}`;
       mythFeedback.hidden = false;
+      trackGA4Event("myth_quiz_answer", { question_index: mIdx + 1, choice, correct, score: mScore });
     }
 
     btnMyth.addEventListener("click", () => answerMyth("myth"));
@@ -1427,28 +1536,29 @@
         iIdx = (iIdx + 1) % introspectQuestions.length;
         introspectText.textContent = introspectQuestions[iIdx];
         introspectText.classList.remove("fading");
+        trackGA4Event("introspection_question_next", { question_index: iIdx });
       }, 750);
     });
 
     const hobbyData = {
-      reading: {
-        eyebrow: "Reading • Current Vibe",
-        text: "Curled up with fiction, essays, or literary classics—highlighting lines that linger and collecting new perspectives one chapter at a time.",
+      pages: {
+        eyebrow: "Between the Pages • Personal Note",
+        text: "I love stories that make me pause and think. Psychological fiction and stories about human behaviour particularly catch my attention.",
         mood: "Mood: Quiet & Curious"
       },
-      movies: {
-        eyebrow: "Watching Movies • Current Vibe",
-        text: "Always drawn to strong storytelling, layered characters, and the subtle psychology woven into dialogue and cinematography.",
+      screen: {
+        eyebrow: "Stories on Screen • Personal Note",
+        text: "Drawn to films and series with layered characters, quiet tension, and memorable directors or stories that stay with you.",
         mood: "Mood: Cozy & Absorbed"
       },
-      cooking: {
-        eyebrow: "Cooking • Current Vibe",
-        text: "Experimenting with comforting flavours, balancing spices by instinct, and treating the kitchen like a warm, creative reset after a long day.",
+      kitchen: {
+        eyebrow: "A Little Experimentation • Personal Note",
+        text: "Trying out new recipes, adjusting flavours by instinct, and cooking favourite dishes is a warm, creative reset after a long day.",
         mood: "Mood: Warm & Experimental"
       },
-      craft: {
-        eyebrow: "Craft • Current Vibe",
-        text: "Making things by hand—paper, colour, texture, and tiny details that turn an ordinary afternoon into something tactile and calm.",
+      hand: {
+        eyebrow: "Made by Hand • Personal Note",
+        text: "Exploring crafts I've tried, finishing small tactile projects, and keeping a list of creative things to attempt next.",
         mood: "Mood: Playful & Tactile"
       }
     };
@@ -1456,23 +1566,62 @@
     const hobbyCards = document.querySelectorAll(".hobby-card");
     const hobbySpot = document.getElementById("hobbySpotlight");
     const hobbyEyebrow = document.getElementById("hobbySpotEyebrow");
+    const hobbyExpandedBadge = document.getElementById("hobbyExpandedBadge");
     const hobbyText = document.getElementById("hobbySpotText");
     const hobbyPrompt = document.getElementById("hobbySpotPrompt");
+    const toggleNoteBtn = document.getElementById("toggleNoteBtn");
+
+    let activeHobby = "pages";
+    let noteExpanded = true;
+
+    function syncHobbyCards() {
+      hobbyCards.forEach((c) => {
+        const isCurrent = noteExpanded && c.dataset.hobby === activeHobby;
+        c.classList.toggle("is-active", isCurrent);
+        c.setAttribute("aria-expanded", String(isCurrent));
+        const tag = c.querySelector(".hobby-tag");
+        if (tag) {
+          tag.textContent = isCurrent ? "Expanded" : "Click to expand";
+        }
+      });
+    }
 
     function selectHobby(key) {
       const info = hobbyData[key];
       if (!info) return;
-      hobbyCards.forEach((c) => c.classList.toggle("is-active", c.dataset.hobby === key));
+      if (noteExpanded && activeHobby === key) {
+        collapseHobby();
+        return;
+      }
+      activeHobby = key;
+      noteExpanded = true;
+      syncHobbyCards();
       hobbyEyebrow.textContent = info.eyebrow;
+      hobbyExpandedBadge.style.display = "inline-block";
       hobbyText.textContent = info.text;
       hobbyPrompt.textContent = info.mood;
+      toggleNoteBtn.textContent = "Collapse note";
       hobbySpot.style.animation = "none";
       void hobbySpot.offsetHeight;
       hobbySpot.style.animation = "popIn 0.6s ease";
+      trackGA4Event("hobby_note_expand", { hobby: key });
+    }
+
+    function collapseHobby() {
+      noteExpanded = false;
+      syncHobbyCards();
+      hobbyExpandedBadge.style.display = "none";
+      toggleNoteBtn.textContent = "Expand note";
+      trackGA4Event("hobby_note_collapse", { hobby: activeHobby });
     }
 
     hobbyCards.forEach((card) => {
       card.addEventListener("click", () => selectHobby(card.dataset.hobby));
+    });
+
+    toggleNoteBtn.addEventListener("click", () => {
+      if (noteExpanded) collapseHobby();
+      else selectHobby(activeHobby);
     });
 
     const spinBtn = document.getElementById("spinHobbyBtn");
@@ -1491,7 +1640,9 @@
           clearInterval(spinInterval);
           hobbyCards.forEach((c) => c.classList.remove("is-spinning"));
           const winner = keys[Math.floor(Math.random() * keys.length)];
+          activeHobby = null;
           selectHobby(winner);
+          trackGA4Event("hobby_mood_spin", { winner });
           spinning = false;
         }
       }, 150);
@@ -1514,6 +1665,7 @@
     };
 
     document.getElementById("replayMotionBtn")?.addEventListener("click", () => {
+      trackGA4Event("replay_motion_click");
       window.replayDeskMotion();
     });
   </script>
