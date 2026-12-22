@@ -58,7 +58,6 @@
     .serif { font-family: "Fraunces", Georgia, serif; }
     .mono { font-family: "IBM Plex Mono", monospace; }
 
-    /* Scroll reading progress bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -70,7 +69,6 @@
       transition: width 0.16s ease-out;
     }
 
-    /* Slower, more legible notebook motion */
     @keyframes paperSettle {
       from { opacity: 0; transform: translateY(22px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -555,8 +553,42 @@
     .room-meta { display: block; font-size: 0.76rem; color: var(--muted); }
     .room-desc { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.58; color: var(--muted); }
 
-    .play-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .play-box { background: var(--paper-2); border: 2px solid var(--line); border-radius: 14px; padding: 1.15rem; }
+    /* Dedicated Breathing Exercise Section */
+    .breath-section-card {
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1.45rem;
+      box-shadow: 5px 5px 0 var(--line);
+    }
+
+    .breath-quote-strip {
+      background: var(--paper);
+      border-left: 5px solid var(--forest);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .breath-quote-strip p {
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--ink);
+    }
+
+    .breath-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .breath-subbox {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
     .ring-wrap { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
 
     .ring {
@@ -565,36 +597,35 @@
       border-radius: 50%;
       border: 4px solid var(--forest);
       background: rgba(214, 159, 46, 0.25);
+      flex-shrink: 0;
       transition: transform 4s ease-in-out, border-color 1.2s ease;
     }
 
-    .ring.inhale { transform: scale(1.28); border-color: var(--terracotta); }
+    .ring.inhale { transform: scale(1.24); border-color: var(--terracotta); }
 
-    .breath-quote-box {
-      background: var(--paper-2);
-      border: 2px solid var(--line);
-      border-radius: 16px;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1rem;
-      box-shadow: 4px 4px 0 var(--line);
-    }
-
-    .breath-quote-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--forest);
+    .ground-step-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    .breath-quote-text {
-      font-size: 1.12rem;
-      font-style: italic;
+      margin-top: 0.45rem;
       color: var(--ink);
     }
 
-    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+    .ground-step-copy {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      line-height: 1.5;
+    }
+
+    .pacing-card {
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; }
     .lang-tile {
       border: 2px solid var(--line);
       border-radius: 12px;
@@ -605,10 +636,9 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
     }
     .lang-tile:hover { transform: translateY(-4px) rotate(-1deg); background: var(--mustard); box-shadow: 4px 4px 0 var(--line); }
-    .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.15rem; }
-    .lang-tile span { font-size: 0.78rem; color: var(--muted); }
+    .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.12rem; }
+    .lang-tile span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
 
-    /* Myth or Psychology? */
     .myth-card { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 1.5rem; box-shadow: 6px 6px 0 var(--line); }
 
     .myth-top {
@@ -669,7 +699,6 @@
 
     .myth-feedback strong { color: var(--ink); }
 
-    /* Introspection */
     .introspect-panel {
       background: var(--forest);
       color: var(--paper);
@@ -713,133 +742,179 @@
 
     .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); transform: translateY(-2px); }
 
-    /* Get to Know Me — Hobbies Section */
-    .hobbies-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .hobbies-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .hobby-card {
-      background: var(--paper);
-      border: 2px solid var(--line);
-      border-radius: 16px;
-      padding: 1.25rem;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
-    }
-
-    .hobby-card:hover {
-      transform: translateY(-6px) rotate(-1deg);
-      box-shadow: 6px 8px 0 var(--line);
-    }
-
-    .hobby-card.is-active {
-      background: var(--mustard);
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 6px 8px 0 var(--line);
-    }
-
-    .hobby-card.is-spinning {
-      animation: wiggle 0.45s ease infinite;
-      border-color: var(--terracotta);
-    }
-
-    .hobby-icon {
-      font-size: 1.9rem;
-      margin-bottom: 0.45rem;
-      display: inline-block;
-      transition: transform 0.4s ease;
-    }
-
-    .hobby-card:hover .hobby-icon {
-      transform: scale(1.18) rotate(8deg);
-    }
-
-    .hobby-card h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
-
-    .hobby-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--forest);
-      font-weight: 700;
-    }
-
-    .hobby-card-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-      line-height: 1.45;
-    }
-
-    .hobby-spotlight {
-      margin-top: 1.15rem;
+    /* Hobbies Section ("Beyond the usual routine" — matching reference layout) */
+    .routine-shell {
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-left: 6px solid var(--terracotta);
-      border-radius: 16px;
-      padding: 1.2rem 1.35rem;
-      box-shadow: 4px 4px 0 var(--line);
+      border-radius: 20px;
+      padding: 1.45rem;
+      box-shadow: 5px 5px 0 var(--line);
+    }
+
+    .routine-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
-      animation: popIn 0.6s ease;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
     }
 
-    .hobby-spotlight-head {
+    .routine-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .hobbies-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .routine-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .routine-card:hover {
+      transform: translateY(-2px);
+      background: #faf5ec;
+    }
+
+    .routine-card.is-active {
+      background: var(--mustard);
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .routine-card.is-spinning {
+      animation: wiggle 0.4s ease infinite;
+    }
+
+    .routine-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .routine-icon {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .routine-state {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .routine-card.is-active .routine-state {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .routine-card-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .routine-card-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .routine-card.is-active .routine-card-kicker {
+      color: var(--ink);
+    }
+
+    .routine-note-drawer {
+      margin-top: 1rem;
+      background: #fffdf9;
+      border: 2px solid var(--line);
+      border-left: 6px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 1.15rem 1.3rem;
+      animation: popIn 0.45s ease;
+    }
+
+    .routine-note-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .routine-note-title-wrap {
       display: flex;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .hobby-expanded-badge {
+    .routine-expanded-badge {
       background: var(--terracotta);
       color: #fff;
-      border-radius: 999px;
-      padding: 0.15rem 0.65rem;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-    }
-
-    .hobby-spotlight p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--ink);
-      margin-top: 0.4rem;
-      max-width: 68ch;
-    }
-
-    .hobby-spotlight-side {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .hobby-meta-pill {
-      background: #fffdf9;
-      border: 1.5px solid var(--line);
+      padding: 0.14rem 0.6rem;
       border-radius: 999px;
-      padding: 0.35rem 0.85rem;
-      font-size: 0.76rem;
-      color: var(--plum);
-      font-weight: 600;
-      white-space: nowrap;
+    }
+
+    .routine-note-copy {
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .routine-note-prompts {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+
+    .downtime-box {
+      margin-top: 1rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+    }
+
+    .downtime-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .downtime-quote {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.55;
     }
 
     dialog {
@@ -856,6 +931,10 @@
     }
 
     dialog::backdrop { background: rgba(27, 36, 33, 0.55); }
+
+    @media (max-width: 720px) {
+      .hobbies-2x2 { grid-template-columns: 1fr; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .specimen-rail, .sheet, .nameplate, .hero-banner, .hero-awards, .jar-box, .polaroid, .tucked-photo, .stamp {
@@ -890,6 +969,7 @@
       <button class="tab-btn" data-jump="#research">Research</button>
       <button class="tab-btn" data-jump="#journey">Timeline</button>
       <button class="tab-btn" data-jump="#breathing">Breathing</button>
+      <button class="tab-btn" data-jump="#pacing">Pacing</button>
       <button class="tab-btn" data-jump="#playground">Tongues</button>
       <button class="tab-btn" data-jump="#myth">Quiz</button>
       <button class="tab-btn" data-jump="#introspection">Reflect</button>
@@ -1116,63 +1196,80 @@
         </div>
       </section>
 
-      <!-- DEDICATED BREATHING EXERCISE SECTION -->
+      <!-- DEDICATED BREATHING EXERCISE SECTION (STANDALONE) -->
       <section class="section-block reveal" id="breathing">
         <div class="section-head">
           <span class="stamp mono">03</span>
           <h2 class="serif">Breathing Exercise</h2>
         </div>
 
-        <div class="breath-quote-box">
-          <div class="breath-quote-label mono">Quiet Reset</div>
-          <p class="serif breath-quote-text">
-            “A slow, unhurried breath creates space between what happens around you and how you respond within.”
-          </p>
-        </div>
-
-        <div class="play-grid">
-          <div class="play-box">
-            <div class="mono" style="font-size: 0.74rem; color: var(--terracotta);">4–4 BREATH RING</div>
-            <div class="ring-wrap">
-              <div class="ring" id="ring"></div>
-              <div>
-                <div id="ringText" style="font-weight: 600;">Pause &amp; Respond</div>
-                <div id="breathCycles" class="mono" style="font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem;">Cycles: 0</div>
-                <button type="button" class="chip" id="ringBtn" style="margin-top: 0.45rem;">Start cycle</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="play-box">
-            <div class="mono" style="font-size: 0.74rem; color: var(--forest);">WORKING STYLE &amp; PACING</div>
-            <p style="font-size: 0.9rem; margin-top: 0.45rem;">
-              Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
+        <div class="breath-section-card">
+          <div class="breath-quote-strip">
+            <p class="serif">
+              “A quiet, unhurried breath is often the gentlest way to steady the mind before responding to the moment.”
             </p>
           </div>
+
+          <div class="breath-two-col">
+            <div class="breath-subbox">
+              <div class="mono" style="font-size: 0.74rem; color: var(--terracotta);">4–4 BREATH RING</div>
+              <div class="ring-wrap">
+                <div class="ring" id="ring"></div>
+                <div>
+                  <div id="ringText" style="font-weight: 600;">Pause &amp; Respond</div>
+                  <div id="breathCycles" class="mono" style="font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem;">Cycles: 0</div>
+                  <button type="button" class="chip" id="ringBtn" style="margin-top: 0.45rem;">Start cycle</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="breath-subbox">
+              <div class="mono" style="font-size: 0.74rem; color: var(--forest);">SENSORY GROUNDING CHECK-IN (5-4-3-2-1)</div>
+              <div id="groundPromptTitle" class="ground-step-title">5 things you can see</div>
+              <p id="groundPromptCopy" class="ground-step-copy">
+                Look around your space and name five quiet details—light on a wall, texture, or colour.
+              </p>
+              <button type="button" class="chip" id="groundNextBtn" style="margin-top: 0.65rem;">Next grounding cue &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEPARATE WORKING STYLE & PACING SECTION -->
+      <section class="section-block reveal" id="pacing">
+        <div class="section-head">
+          <span class="stamp mono">04</span>
+          <h2 class="serif">Working Style &amp; Pacing</h2>
+        </div>
+
+        <div class="pacing-card">
+          <p style="font-size: 0.94rem; color: var(--ink); line-height: 1.6;">
+            Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
+          </p>
         </div>
       </section>
 
       <!-- LANGUAGES SECTION -->
       <section class="section-block reveal" id="playground">
         <div class="section-head">
-          <span class="stamp mono">04</span>
+          <span class="stamp mono">05</span>
           <h2 class="serif">Tongues</h2>
         </div>
 
         <div class="lang-grid">
-          <div class="lang-tile" data-greet="Namaste — Native"><strong>Hindi</strong><span>Native</span></div>
-          <div class="lang-tile" data-greet="Hello — Fluent"><strong>English</strong><span>Fluent</span></div>
-          <div class="lang-tile" data-greet="Namaskara — Fluent"><strong>Kannada</strong><span>Fluent</span></div>
-          <div class="lang-tile" data-greet="Namaskara — Fluent"><strong>Tulu</strong><span>Fluent</span></div>
-          <div class="lang-tile" data-greet="Namaskaram — Intermediate"><strong>Telugu</strong><span>Intermediate</span></div>
-          <div class="lang-tile" data-greet="Kem cho — Intermediate"><strong>Gujarati</strong><span>Intermediate</span></div>
+          <div class="lang-tile" data-greet="Aap kaise hain? — How are you?"><strong>Hindi</strong><span>How are you?</span></div>
+          <div class="lang-tile" data-greet="How are you? — How are you?"><strong>English</strong><span>How are you?</span></div>
+          <div class="lang-tile" data-greet="Hege iddira? — How are you?"><strong>Kannada</strong><span>How are you?</span></div>
+          <div class="lang-tile" data-greet="Yencha ullar? — How are you?"><strong>Tulu</strong><span>How are you?</span></div>
+          <div class="lang-tile" data-greet="Ela unnaru? — How are you?"><strong>Telugu</strong><span>How are you?</span></div>
+          <div class="lang-tile" data-greet="Kem chho? — How are you?"><strong>Gujarati</strong><span>How are you?</span></div>
         </div>
-        <p id="greetOut" class="mono" style="font-size: 0.82rem; color: var(--plum); margin-top: 0.6rem;">Tap any language tile for a greeting.</p>
+        <p id="greetOut" class="mono" style="font-size: 0.82rem; color: var(--plum); margin-top: 0.65rem;">Tap any language tile to ask “How are you?”.</p>
       </section>
 
       <section class="section-block reveal" id="myth">
         <div class="section-head">
-          <span class="stamp mono">05</span>
+          <span class="stamp mono">06</span>
           <h2 class="serif">Myth or Psychology?</h2>
         </div>
         <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
@@ -1201,7 +1298,7 @@
 
       <section class="section-block reveal" id="introspection">
         <div class="section-head">
-          <span class="stamp mono">06</span>
+          <span class="stamp mono">07</span>
           <h2 class="serif">A Moment of Introspection</h2>
         </div>
 
@@ -1217,63 +1314,79 @@
         </div>
       </section>
 
-      <!-- GET TO KNOW ME — HOBBIES SECTION -->
+      <!-- HOBBIES SECTION ("Beyond the usual routine") -->
       <section class="section-block reveal" id="hobbies">
         <div class="section-head">
-          <span class="stamp mono">07</span>
-          <h2 class="serif">Get to Know Me</h2>
+          <span class="stamp mono">08</span>
+          <h2 class="serif">Beyond the usual routine</h2>
         </div>
 
-        <div class="hobbies-bar">
-          <p style="font-size: 0.92rem; color: var(--muted);">
-            Click a hobby card to expand a personal note—or spin the mood picker to choose tonight’s unwind activity.
-          </p>
-          <button type="button" class="btn-ink" id="spinHobbyBtn">Spin Tonight’s Mood &#10227;</button>
-        </div>
+        <div class="routine-shell">
+          <div class="routine-top">
+            <p class="routine-sub">A few things I find myself returning to, outside the everyday.</p>
+            <button type="button" class="btn-ink" id="spinHobbyBtn">Spin Mood &#10227;</button>
+          </div>
 
-        <div class="hobbies-grid" id="hobbyGrid">
-          <article class="hobby-card is-active" data-hobby="pages" aria-expanded="true">
-            <span class="hobby-icon" aria-hidden="true">&#128214;</span>
-            <h3 class="serif">Between the Pages</h3>
-            <span class="hobby-tag mono">Expanded</span>
-            <p class="hobby-card-sub">Favourite genres, books you've enjoyed, and what you like about reading.</p>
-          </article>
+          <div class="hobbies-2x2" id="hobbyGrid">
+            <button type="button" class="routine-card is-active" data-hobby="pages" aria-expanded="true">
+              <div class="routine-card-top">
+                <span class="routine-icon" aria-hidden="true">&#128214;</span>
+                <span class="routine-state">Expanded</span>
+              </div>
+              <div class="routine-card-title">Between the Pages</div>
+              <div class="routine-card-kicker">READING &amp; REFLECTION</div>
+            </button>
 
-          <article class="hobby-card" data-hobby="screen" aria-expanded="false">
-            <span class="hobby-icon" aria-hidden="true">&#127916;</span>
-            <h3 class="serif">Stories on Screen</h3>
-            <span class="hobby-tag mono">Click to expand</span>
-            <p class="hobby-card-sub">Favourite films, genres, directors, or characters.</p>
-          </article>
+            <button type="button" class="routine-card" data-hobby="screen" aria-expanded="false">
+              <div class="routine-card-top">
+                <span class="routine-icon" aria-hidden="true">&#127916;</span>
+                <span class="routine-state">Click to expand</span>
+              </div>
+              <div class="routine-card-title">Stories on Screen</div>
+              <div class="routine-card-kicker">CINEMA &amp; STORYTELLING</div>
+            </button>
 
-          <article class="hobby-card" data-hobby="kitchen" aria-expanded="false">
-            <span class="hobby-icon" aria-hidden="true">&#127859;</span>
-            <h3 class="serif">A Little Experimentation</h3>
-            <span class="hobby-tag mono">Click to expand</span>
-            <p class="hobby-card-sub">What you enjoy cooking, favourite dishes, or a recipe you've tried.</p>
-          </article>
+            <button type="button" class="routine-card" data-hobby="kitchen" aria-expanded="false">
+              <div class="routine-card-top">
+                <span class="routine-icon" aria-hidden="true">&#127859;</span>
+                <span class="routine-state">Click to expand</span>
+              </div>
+              <div class="routine-card-title">A Little Experimentation</div>
+              <div class="routine-card-kicker">COOKING &amp; FLAVOURS</div>
+            </button>
 
-          <article class="hobby-card" data-hobby="hand" aria-expanded="false">
-            <span class="hobby-icon" aria-hidden="true">&#9986;&#65039;</span>
-            <h3 class="serif">Made by Hand</h3>
-            <span class="hobby-tag mono">Click to expand</span>
-            <p class="hobby-card-sub">Crafts you've tried, things you've created, or projects you'd like to attempt.</p>
-          </article>
-        </div>
+            <button type="button" class="routine-card" data-hobby="hand" aria-expanded="false">
+              <div class="routine-card-top">
+                <span class="routine-icon" aria-hidden="true">&#9986;&#65039;</span>
+                <span class="routine-state">Click to expand</span>
+              </div>
+              <div class="routine-card-title">Made by Hand</div>
+              <div class="routine-card-kicker">CRAFT &amp; CREATIVE MAKING</div>
+            </button>
+          </div>
 
-        <div class="hobby-spotlight" id="hobbySpotlight">
-          <div>
-            <div class="hobby-spotlight-head">
-              <span class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;" id="hobbySpotEyebrow">Between the Pages &bull; Personal Note</span>
-              <span class="hobby-expanded-badge mono" id="hobbyExpandedBadge">Expanded</span>
+          <div class="routine-note-drawer" id="hobbyNoteDrawer" role="region" aria-live="polite">
+            <div class="routine-note-head">
+              <div class="routine-note-title-wrap">
+                <span id="routineDrawerIcon" aria-hidden="true">&#128214;</span>
+                <strong class="serif" style="font-size: 1.08rem;" id="routineDrawerTitle">Between the Pages</strong>
+                <span class="routine-expanded-badge mono" id="routineExpandedBadge">Expanded</span>
+              </div>
+              <button type="button" class="chip" id="toggleRoutineNoteBtn">Collapse</button>
             </div>
-            <p id="hobbySpotText">
+            <p class="routine-note-copy" id="routineDrawerNote">
               I love stories that make me pause and think. Psychological fiction and stories about human behaviour particularly catch my attention.
             </p>
+            <p class="routine-note-prompts" id="routineDrawerPrompts">
+              Favourite genres, books you've enjoyed, and what you like about reading.
+            </p>
           </div>
-          <div class="hobby-spotlight-side">
-            <span class="hobby-meta-pill mono" id="hobbySpotPrompt">Mood: Quiet &amp; Curious</span>
-            <button type="button" class="chip" id="toggleNoteBtn">Collapse note</button>
+
+          <div class="downtime-box">
+            <div class="downtime-label">A LITTLE ABOUT MY DOWNTIME</div>
+            <p class="downtime-quote" id="downtimeQuote">
+              "I enjoy stories that stay with me, trying something new in the kitchen, and finding small ways to make ordinary days creative."
+            </p>
           </div>
         </div>
       </section>
@@ -1403,6 +1516,7 @@
     });
     document.getElementById("closeModal").addEventListener("click", () => modal.close());
 
+    // Breathing Ring
     const ring = document.getElementById("ring");
     const ringText = document.getElementById("ringText");
     const ringBtn = document.getElementById("ringBtn");
@@ -1434,11 +1548,30 @@
       timer = setInterval(tick, 4000);
     });
 
+    // Breathing Section Second Interactive: Sensory Grounding Check-In
+    const groundingSteps = [
+      { title: "5 things you can see", copy: "Look around your space and name five quiet details—light on a wall, texture, or colour." },
+      { title: "4 things you can gently touch", copy: "Notice the feel of your feet on the floor, a desk edge, fabric, or a cool mug." },
+      { title: "3 sounds you can hear", copy: "Listen outward without judging—distant movement, a fan, or soft room ambient sound." },
+      { title: "2 things you can notice by scent or air", copy: "Take a calm breath of fresh air or notice any subtle scent nearby." },
+      { title: "1 steady intention for the next hour", copy: "Pick one calm priority to carry forward at an unhurried pace." }
+    ];
+    let gIdx = 0;
+    const groundPromptTitle = document.getElementById("groundPromptTitle");
+    const groundPromptCopy = document.getElementById("groundPromptCopy");
+    document.getElementById("groundNextBtn").addEventListener("click", () => {
+      gIdx = (gIdx + 1) % groundingSteps.length;
+      groundPromptTitle.textContent = groundingSteps[gIdx].title;
+      groundPromptCopy.textContent = groundingSteps[gIdx].copy;
+      trackGA4Event("grounding_step_cycle", { step_index: gIdx, step_title: groundingSteps[gIdx].title });
+    });
+
+    // Tongues ("How are you?")
     document.querySelectorAll(".lang-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
         const lang = tile.querySelector("strong").textContent;
         document.getElementById("greetOut").textContent = `${lang}: ${tile.dataset.greet}`;
-        trackGA4Event("language_tile_click", { language: lang });
+        trackGA4Event("language_tile_click", { language: lang, phrase: tile.dataset.greet });
       });
     });
 
@@ -1540,110 +1673,114 @@
       }, 750);
     });
 
-    const hobbyData = {
+    // Hobbies ("Beyond the usual routine")
+    const routineData = {
       pages: {
-        eyebrow: "Between the Pages • Personal Note",
-        text: "I love stories that make me pause and think. Psychological fiction and stories about human behaviour particularly catch my attention.",
-        mood: "Mood: Quiet & Curious"
+        icon: "📖",
+        title: "Between the Pages",
+        note: "I love stories that make me pause and think. Psychological fiction and stories about human behaviour particularly catch my attention.",
+        prompts: "Favourite genres, books you've enjoyed, and what you like about reading."
       },
       screen: {
-        eyebrow: "Stories on Screen • Personal Note",
-        text: "Drawn to films and series with layered characters, quiet tension, and memorable directors or stories that stay with you.",
-        mood: "Mood: Cozy & Absorbed"
+        icon: "🎬",
+        title: "Stories on Screen",
+        note: "I enjoy films and series with strong character depth, quiet tension, and memorable directors or characters.",
+        prompts: "Favourite films, genres, directors, or characters."
       },
       kitchen: {
-        eyebrow: "A Little Experimentation • Personal Note",
-        text: "Trying out new recipes, adjusting flavours by instinct, and cooking favourite dishes is a warm, creative reset after a long day.",
-        mood: "Mood: Warm & Experimental"
+        icon: "🍳",
+        title: "A Little Experimentation",
+        note: "Trying out new recipes, tweaking flavours as I go, and cooking favourite dishes from scratch is a favourite way to unwind.",
+        prompts: "What you enjoy cooking, favourite dishes, or a recipe you've tried."
       },
       hand: {
-        eyebrow: "Made by Hand • Personal Note",
-        text: "Exploring crafts I've tried, finishing small tactile projects, and keeping a list of creative things to attempt next.",
-        mood: "Mood: Playful & Tactile"
+        icon: "✂️",
+        title: "Made by Hand",
+        note: "I like creating things by hand—whether trying out a craft, finishing something made from scratch, or planning projects to attempt next.",
+        prompts: "Crafts you've tried, things you've created, or projects you'd like to attempt."
       }
     };
 
-    const hobbyCards = document.querySelectorAll(".hobby-card");
-    const hobbySpot = document.getElementById("hobbySpotlight");
-    const hobbyEyebrow = document.getElementById("hobbySpotEyebrow");
-    const hobbyExpandedBadge = document.getElementById("hobbyExpandedBadge");
-    const hobbyText = document.getElementById("hobbySpotText");
-    const hobbyPrompt = document.getElementById("hobbySpotPrompt");
-    const toggleNoteBtn = document.getElementById("toggleNoteBtn");
+    const routineCards = document.querySelectorAll(".routine-card");
+    const routineDrawer = document.getElementById("hobbyNoteDrawer");
+    const routineDrawerIcon = document.getElementById("routineDrawerIcon");
+    const routineDrawerTitle = document.getElementById("routineDrawerTitle");
+    const routineExpandedBadge = document.getElementById("routineExpandedBadge");
+    const routineDrawerNote = document.getElementById("routineDrawerNote");
+    const routineDrawerPrompts = document.getElementById("routineDrawerPrompts");
+    const toggleRoutineNoteBtn = document.getElementById("toggleRoutineNoteBtn");
 
-    let activeHobby = "pages";
-    let noteExpanded = true;
+    let activeRoutineKey = "pages";
+    let routineExpanded = true;
 
-    function syncHobbyCards() {
-      hobbyCards.forEach((c) => {
-        const isCurrent = noteExpanded && c.dataset.hobby === activeHobby;
-        c.classList.toggle("is-active", isCurrent);
-        c.setAttribute("aria-expanded", String(isCurrent));
-        const tag = c.querySelector(".hobby-tag");
-        if (tag) {
-          tag.textContent = isCurrent ? "Expanded" : "Click to expand";
+    function refreshRoutineCards() {
+      routineCards.forEach((card) => {
+        const active = routineExpanded && card.dataset.hobby === activeRoutineKey;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-expanded", String(active));
+        const stateLabel = card.querySelector(".routine-state");
+        if (stateLabel) {
+          stateLabel.textContent = active ? "Expanded" : "Click to expand";
         }
       });
     }
 
-    function selectHobby(key) {
-      const info = hobbyData[key];
-      if (!info) return;
-      if (noteExpanded && activeHobby === key) {
-        collapseHobby();
+    function openRoutineHobby(key) {
+      const item = routineData[key];
+      if (!item) return;
+      if (routineExpanded && activeRoutineKey === key) {
+        collapseRoutineHobby();
         return;
       }
-      activeHobby = key;
-      noteExpanded = true;
-      syncHobbyCards();
-      hobbyEyebrow.textContent = info.eyebrow;
-      hobbyExpandedBadge.style.display = "inline-block";
-      hobbyText.textContent = info.text;
-      hobbyPrompt.textContent = info.mood;
-      toggleNoteBtn.textContent = "Collapse note";
-      hobbySpot.style.animation = "none";
-      void hobbySpot.offsetHeight;
-      hobbySpot.style.animation = "popIn 0.6s ease";
+      activeRoutineKey = key;
+      routineExpanded = true;
+      refreshRoutineCards();
+      routineDrawer.hidden = false;
+      routineDrawerIcon.textContent = item.icon;
+      routineDrawerTitle.textContent = item.title;
+      routineExpandedBadge.style.display = "inline-block";
+      routineDrawerNote.textContent = item.note;
+      routineDrawerPrompts.textContent = item.prompts;
+      toggleRoutineNoteBtn.textContent = "Collapse";
       trackGA4Event("hobby_note_expand", { hobby: key });
     }
 
-    function collapseHobby() {
-      noteExpanded = false;
-      syncHobbyCards();
-      hobbyExpandedBadge.style.display = "none";
-      toggleNoteBtn.textContent = "Expand note";
-      trackGA4Event("hobby_note_collapse", { hobby: activeHobby });
+    function collapseRoutineHobby() {
+      routineExpanded = false;
+      refreshRoutineCards();
+      routineDrawer.hidden = true;
+      trackGA4Event("hobby_note_collapse", { hobby: activeRoutineKey });
     }
 
-    hobbyCards.forEach((card) => {
-      card.addEventListener("click", () => selectHobby(card.dataset.hobby));
+    routineCards.forEach((card) => {
+      card.addEventListener("click", () => openRoutineHobby(card.dataset.hobby));
     });
 
-    toggleNoteBtn.addEventListener("click", () => {
-      if (noteExpanded) collapseHobby();
-      else selectHobby(activeHobby);
+    toggleRoutineNoteBtn.addEventListener("click", () => {
+      if (routineExpanded) collapseRoutineHobby();
+      else openRoutineHobby(activeRoutineKey);
     });
 
-    const spinBtn = document.getElementById("spinHobbyBtn");
-    let spinning = false;
-    spinBtn.addEventListener("click", () => {
-      if (spinning) return;
-      spinning = true;
-      const keys = Object.keys(hobbyData);
-      hobbyCards.forEach((c) => c.classList.add("is-spinning"));
+    const spinHobbyBtn = document.getElementById("spinHobbyBtn");
+    let spinningRoutine = false;
+    spinHobbyBtn.addEventListener("click", () => {
+      if (spinningRoutine) return;
+      spinningRoutine = true;
+      const keys = Object.keys(routineData);
+      routineCards.forEach((c) => c.classList.add("is-spinning"));
       let ticks = 0;
       const spinInterval = setInterval(() => {
         const randKey = keys[ticks % keys.length];
-        hobbyCards.forEach((c) => c.classList.toggle("is-active", c.dataset.hobby === randKey));
+        routineCards.forEach((c) => c.classList.toggle("is-active", c.dataset.hobby === randKey));
         ticks++;
         if (ticks >= 12) {
           clearInterval(spinInterval);
-          hobbyCards.forEach((c) => c.classList.remove("is-spinning"));
+          routineCards.forEach((c) => c.classList.remove("is-spinning"));
           const winner = keys[Math.floor(Math.random() * keys.length)];
-          activeHobby = null;
-          selectHobby(winner);
+          activeRoutineKey = null;
+          openRoutineHobby(winner);
           trackGA4Event("hobby_mood_spin", { winner });
-          spinning = false;
+          spinningRoutine = false;
         }
       }, 150);
     });
