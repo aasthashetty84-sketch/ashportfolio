@@ -31,16 +31,18 @@
   />
   <style>
     :root {
-      --paper: #efe9dc;
-      --paper-2: #e3dac7;
-      --sheet-bg: #faf7f0;
-      --ink: #18201d;
-      --muted: #55615c;
-      --indigo: #1f3644;
-      --ochre: #b47b38;
-      --rust: #9e472c;
-      --sage: #385247;
-      --line: #18201d;
+      --paper: #f3ece0;
+      --paper-2: #e7dcc8;
+      --ink: #1b2421;
+      --muted: #52605a;
+      --terracotta: #c45d3b;
+      --forest: #24473b;
+      --mustard: #d69f2e;
+      --plum: #5b3b5c;
+      --line: #1b2421;
+      --breath-sage: #dce6e1;
+      --breath-sand: #e6dfd1;
+      --breath-moss: #8fa69b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,8 +51,8 @@
     body {
       font-family: "Plus Jakarta Sans", sans-serif;
       background-color: var(--paper);
-      background-image: radial-gradient(rgba(24, 32, 29, 0.07) 1px, transparent 0);
-      background-size: 24px 24px;
+      background-image: radial-gradient(rgba(27, 36, 33, 0.08) 1px, transparent 0);
+      background-size: 22px 22px;
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
@@ -63,54 +65,54 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 4px;
       width: 0%;
-      background: var(--rust);
+      background: linear-gradient(90deg, var(--terracotta), var(--mustard));
       z-index: 100;
       transition: width 0.16s ease-out;
     }
 
     @keyframes paperSettle {
-      from { opacity: 0; transform: translateY(20px) scale(0.988); }
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(24px); }
+      from { opacity: 0; transform: translateX(28px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes polaroidSettleLeft {
-      from { opacity: 0; transform: translateY(20px) rotate(-6deg) scale(0.96); }
+      from { opacity: 0; transform: translateY(22px) rotate(-7deg) scale(0.95); }
       to { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
     }
 
     @keyframes polaroidSettleRight {
-      from { opacity: 0; transform: translateY(22px) rotate(6deg) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) rotate(1.6deg) scale(1); }
+      from { opacity: 0; transform: translateY(24px) rotate(7deg) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) rotate(1.8deg) scale(1); }
     }
 
     @keyframes stampPress {
-      0% { opacity: 0; transform: scale(1.25) rotate(-8deg); }
-      65% { opacity: 1; transform: scale(0.97) rotate(-1deg); }
+      0% { opacity: 0; transform: scale(1.3) rotate(-9deg); }
+      65% { opacity: 1; transform: scale(0.96) rotate(-1deg); }
       100% { opacity: 1; transform: scale(1) rotate(-2deg); }
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     @keyframes wiggle {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-2.5deg); }
-      75% { transform: rotate(2.5deg); }
+      25% { transform: rotate(-3deg); }
+      75% { transform: rotate(3deg); }
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px);
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.is-visible {
@@ -122,7 +124,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--indigo);
+      background: var(--forest);
       color: var(--paper);
       border-bottom: 2px solid var(--line);
       display: flex;
@@ -144,9 +146,9 @@
 
     .ribbon-tag {
       font-size: 0.7rem;
-      padding: 0.22rem 0.62rem;
-      border: 1px dashed var(--ochre);
-      color: #f3d29e;
+      padding: 0.22rem 0.6rem;
+      border: 1px dashed var(--mustard);
+      color: var(--mustard);
       border-radius: 4px;
       line-height: 1.2;
       white-space: nowrap;
@@ -155,10 +157,9 @@
 
     .stamp {
       font-size: 0.7rem;
-      padding: 0.18rem 0.52rem;
-      border: 1.5px solid var(--ochre);
-      background: rgba(180, 123, 56, 0.12);
-      color: var(--ochre);
+      padding: 0.18rem 0.5rem;
+      border: 1px dashed var(--mustard);
+      color: var(--mustard);
       border-radius: 4px;
       transform: rotate(-2deg);
       animation: stampPress 1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -175,26 +176,26 @@
     .tab-btn {
       background: transparent;
       color: var(--paper);
-      border: 1px solid rgba(239, 233, 220, 0.26);
+      border: 1px solid rgba(243, 236, 224, 0.28);
       padding: 0.38rem 0.75rem;
       border-radius: 999px 999px 4px 4px;
       cursor: pointer;
       font-size: 0.8rem;
-      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
 
     .tab-btn.active, .tab-btn:hover {
-      background: var(--paper);
-      color: var(--indigo);
-      border-color: var(--paper);
+      background: var(--mustard);
+      color: var(--ink);
+      border-color: var(--ink);
       font-weight: 600;
       transform: translateY(-2px);
     }
 
     .replay-btn {
-      background: rgba(239, 233, 220, 0.08);
-      color: #f3d29e;
-      border: 1px dashed rgba(243, 210, 158, 0.65);
+      background: rgba(243, 236, 224, 0.12);
+      color: var(--mustard);
+      border: 1px dashed rgba(214, 159, 46, 0.75);
       padding: 0.35rem 0.65rem;
       border-radius: 999px;
       cursor: pointer;
@@ -203,9 +204,10 @@
     }
 
     .replay-btn:hover {
-      background: var(--ochre);
-      color: var(--paper);
+      background: var(--mustard);
+      color: var(--ink);
       border-style: solid;
+      transform: rotate(-2deg);
     }
 
     .desk {
@@ -223,9 +225,9 @@
       top: 4.75rem;
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.15rem;
-      box-shadow: 5px 5px 0 var(--line);
+      box-shadow: 6px 6px 0 var(--line);
       animation: paperSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -234,18 +236,18 @@
     .polaroid {
       position: relative;
       z-index: 2;
-      background: var(--sheet-bg);
+      background: #fff;
       padding: 0.65rem 0.65rem 2.2rem;
       border: 2px solid var(--line);
-      border-radius: 5px;
+      border-radius: 6px;
       transform: rotate(-2deg);
       animation: polaroidSettleLeft 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
     .polaroid:hover {
-      transform: rotate(0deg) translateY(-5px) scale(1.015);
-      box-shadow: 0 10px 20px rgba(24, 32, 29, 0.16);
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 22px rgba(27, 36, 33, 0.18);
       z-index: 5;
     }
 
@@ -256,8 +258,8 @@
       transform: translateX(-50%) rotate(2deg);
       width: 78px;
       height: 22px;
-      background: rgba(180, 123, 56, 0.42);
-      border: 1px solid rgba(24, 32, 29, 0.25);
+      background: rgba(214, 159, 46, 0.65);
+      border: 1px solid rgba(27, 36, 33, 0.25);
     }
 
     .polaroid img {
@@ -285,19 +287,19 @@
       position: relative;
       z-index: 1;
       margin-top: 8px;
-      background: var(--sheet-bg);
+      background: #fff;
       padding: 0.55rem 0.55rem 1.85rem;
       border: 2px solid var(--line);
-      border-radius: 5px;
-      transform: rotate(1.6deg);
-      box-shadow: 3px 3px 0 rgba(24, 32, 29, 0.18);
+      border-radius: 6px;
+      transform: rotate(1.8deg);
+      box-shadow: 4px 4px 0 rgba(27, 36, 33, 0.2);
       animation: polaroidSettleRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
     .tucked-photo:hover {
-      transform: rotate(0deg) translateY(-5px) scale(1.015);
-      box-shadow: 0 10px 20px rgba(24, 32, 29, 0.18);
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 22px rgba(27, 36, 33, 0.2);
       z-index: 5;
     }
 
@@ -323,9 +325,9 @@
     }
 
     .about-rail {
-      background: var(--sheet-bg);
+      background: var(--paper);
       border: 1.5px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 0.9rem;
       display: grid;
       gap: 0.6rem;
@@ -335,7 +337,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--rust);
+      color: var(--terracotta);
       font-weight: 700;
     }
 
@@ -347,7 +349,7 @@
       gap: 0.35rem;
       font-size: 0.79rem;
       color: var(--ink);
-      border-top: 1px dashed rgba(24, 32, 29, 0.22);
+      border-top: 1px dashed rgba(27, 36, 33, 0.25);
       padding-top: 0.55rem;
     }
 
@@ -358,29 +360,30 @@
       justify-content: space-between;
       align-items: center;
       padding: 0.6rem 0.8rem;
-      background: var(--sheet-bg);
+      background: var(--paper);
       border: 1.5px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.25s ease;
     }
 
     .rail-link:hover {
-      background: var(--indigo);
-      color: var(--paper);
-      transform: translateX(4px);
+      background: var(--terracotta);
+      color: #fff;
+      transform: translateX(5px);
+      box-shadow: 3px 3px 0 var(--line);
     }
 
     .sheet {
-      background: var(--sheet-bg);
+      background: #fffdf9;
       border: 2px solid var(--line);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 2.25rem;
-      box-shadow: 7px 7px 0 var(--line);
+      box-shadow: 8px 8px 0 var(--line);
       animation: paperSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
@@ -400,7 +403,7 @@
       font-size: clamp(1.5rem, 2.8vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.01em;
-      color: var(--indigo);
+      color: var(--forest);
       position: relative;
       display: inline-block;
     }
@@ -411,7 +414,7 @@
       height: 3px;
       width: 48%;
       margin-top: 0.2rem;
-      background: var(--ochre);
+      background: var(--mustard);
       border-radius: 2px;
     }
 
@@ -422,12 +425,12 @@
       align-items: flex-end;
       gap: 1.25rem;
       padding-bottom: 1.6rem;
-      border-bottom: 2px dashed rgba(24, 32, 29, 0.22);
+      border-bottom: 2px dashed rgba(27, 36, 33, 0.25);
       animation: paperSettle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
     }
 
     .hero-banner h1 { font-size: clamp(2.3rem, 4.8vw, 3.65rem); line-height: 1.03; }
-    .hero-banner h1 em { color: var(--rust); font-style: italic; }
+    .hero-banner h1 em { color: var(--terracotta); font-style: italic; }
 
     .hero-awards {
       display: flex;
@@ -437,7 +440,7 @@
       font-size: 0.8rem;
       line-height: 1.45;
       color: var(--muted);
-      border-right: 2px solid var(--ochre);
+      border-right: 2px solid var(--mustard);
       padding-right: 0.75rem;
       animation: slideInRight 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
     }
@@ -445,8 +448,7 @@
     .jar-box {
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-left: 6px solid var(--indigo);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 1.15rem 1.35rem;
       margin: 1.5rem 0 2rem;
       display: flex;
@@ -463,26 +465,22 @@
     .quote-cite { display: block; margin-top: 0.45rem; font-size: 0.82rem; color: var(--muted); }
 
     .btn-ink {
-      background: var(--indigo);
-      color: var(--paper);
+      background: var(--terracotta);
+      color: #fff;
       border: 2px solid var(--line);
-      border-radius: 8px;
-      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--line);
       text-decoration: none;
       display: inline-block;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
     }
 
-    .btn-ink:hover {
-      background: var(--rust);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--line);
-    }
-    .btn-ink:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
+    .btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--line); }
+    .btn-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
 
     .section-block {
       margin-top: 2.8rem;
@@ -499,100 +497,107 @@
       background: var(--paper);
       color: var(--ink);
       padding: 0.35rem 0.8rem;
-      border-radius: 6px;
+      border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
 
-    .chip:hover { transform: translateY(-1px); background: var(--paper-2); }
-    .chip.active { background: var(--indigo); color: var(--paper); }
+    .chip:hover { transform: translateY(-2px); }
+    .chip.active { background: var(--forest); color: var(--paper); }
 
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
 
     .index-card {
       background: var(--paper);
       border: 2px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.15rem;
       cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .index-card:hover {
-      transform: translate(-2px, -4px);
-      box-shadow: 5px 6px 0 var(--line);
+      transform: translate(-3px, -5px);
+      box-shadow: 6px 8px 0 var(--line);
     }
 
     .index-card .kicker {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--rust);
+      color: var(--plum);
       font-weight: 700;
       margin-bottom: 0.35rem;
     }
 
     .index-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
     .index-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .read-more { display: inline-block; margin-top: 0.7rem; font-size: 0.76rem; color: var(--indigo); font-weight: 500; transition: transform 0.25s ease; }
-    .index-card:hover .read-more { transform: translateX(4px); }
+    .read-more { display: inline-block; margin-top: 0.7rem; font-size: 0.76rem; color: var(--forest); font-weight: 500; transition: transform 0.3s ease; }
+    .index-card:hover .read-more { transform: translateX(5px); }
 
     .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-top: 1rem; }
     .room-card {
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.15rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
-    .room-card:hover { transform: translateY(-3px); box-shadow: 4px 5px 0 var(--line); }
+    .room-card:hover { transform: translateY(-4px); box-shadow: 5px 6px 0 var(--line); }
     .room-card h3 { font-size: 1.05rem; margin: 0.3rem 0 0.65rem; color: var(--ink); }
 
     .room-list { list-style: none; display: grid; gap: 0.5rem; font-size: 0.86rem; color: var(--ink); }
     .room-list li { padding-left: 0.85rem; position: relative; line-height: 1.45; }
-    .room-list li::before { content: "•"; position: absolute; left: 0; color: var(--rust); font-weight: 700; }
+    .room-list li::before { content: "•"; position: absolute; left: 0; color: var(--terracotta); font-weight: 700; }
     .room-meta { display: block; font-size: 0.76rem; color: var(--muted); }
     .room-desc { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.58; color: var(--muted); }
 
-    /* Dedicated Breathing Exercise Section — Editorial Ledger Style */
-    .breath-ledger {
-      background: var(--paper-2);
+    /* Dedicated Breathing Exercise Section — Muted Sage & Sand Complimenting Forest Green */
+    .breath-section-card {
+      background: var(--breath-sage);
       border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 1.4rem;
+      border-radius: 18px;
+      padding: 1.45rem;
       box-shadow: 5px 5px 0 var(--line);
     }
 
-    .breath-quote-line {
-      background: var(--sheet-bg);
+    .breath-quote-strip {
+      background: var(--breath-sand);
       border: 1.5px solid var(--line);
-      border-left: 5px solid var(--sage);
-      border-radius: 8px;
+      border-left: 6px solid var(--forest);
+      border-radius: 10px;
       padding: 0.85rem 1.1rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
 
-    .breath-quote-line p {
+    .breath-quote-strip p {
       font-style: italic;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: var(--ink);
     }
 
-    .breath-columns {
+    .breath-two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
     }
 
-    .breath-cell {
-      background: var(--sheet-bg);
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      padding: 1.1rem;
+    .breath-subbox--ring {
+      background: #fffdf9;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .breath-subbox--ground {
+      background: var(--breath-sand);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
     }
 
     .ring-wrap { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
@@ -601,24 +606,24 @@
       width: 66px;
       height: 66px;
       border-radius: 50%;
-      border: 3.5px solid var(--indigo);
-      background: var(--paper-2);
+      border: 4px solid var(--forest);
+      background: rgba(143, 166, 155, 0.35);
       flex-shrink: 0;
       transition: transform 4s ease-in-out, border-color 1.2s ease, background 1.2s ease;
     }
 
     .ring.inhale {
-      transform: scale(1.22);
-      border-color: var(--rust);
-      background: rgba(180, 123, 56, 0.25);
+      transform: scale(1.24);
+      border-color: var(--terracotta);
+      background: rgba(214, 159, 46, 0.32);
     }
 
     .ground-step-title {
       font-family: "Fraunces", serif;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin-top: 0.45rem;
-      color: var(--indigo);
+      color: var(--forest);
     }
 
     .ground-step-copy {
@@ -628,39 +633,28 @@
       line-height: 1.5;
     }
 
-    /* Separate Working Style & Pacing Card */
-    .pacing-ledger {
+    .pacing-card {
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-left: 5px solid var(--ochre);
-      border-radius: 12px;
-      padding: 1.15rem 1.3rem;
-      box-shadow: 4px 4px 0 var(--line);
+      border-radius: 14px;
+      padding: 1.15rem;
     }
 
-    /* Tongues Grid */
     .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; }
     .lang-tile {
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
       padding: 0.85rem;
       background: var(--paper);
       text-align: center;
       cursor: pointer;
-      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
     }
-    .lang-tile:hover {
-      transform: translateY(-3px);
-      background: var(--indigo);
-      color: var(--paper);
-      box-shadow: 3px 3px 0 var(--line);
-    }
+    .lang-tile:hover { transform: translateY(-4px) rotate(-1deg); background: var(--mustard); box-shadow: 4px 4px 0 var(--line); }
     .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.12rem; }
     .lang-tile span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
-    .lang-tile:hover span { color: #e3dac7; }
 
-    /* Myth or Psychology */
-    .myth-card { background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 1.5rem; box-shadow: 5px 5px 0 var(--line); }
+    .myth-card { background: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 1.5rem; box-shadow: 6px 6px 0 var(--line); }
 
     .myth-top {
       display: flex;
@@ -670,15 +664,15 @@
       gap: 0.75rem;
       margin-bottom: 1.1rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1.5px dashed rgba(24, 32, 29, 0.22);
+      border-bottom: 1.5px dashed rgba(27, 36, 33, 0.25);
     }
 
     .myth-score {
-      background: var(--paper-2);
-      color: var(--indigo);
+      background: var(--mustard);
+      color: var(--ink);
       border: 1.5px solid var(--line);
-      border-radius: 6px;
-      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
       font-size: 0.78rem;
       font-weight: 600;
     }
@@ -691,41 +685,40 @@
       min-width: 140px;
       padding: 0.75rem 1rem;
       border: 2px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      background: var(--sheet-bg);
+      background: #fffdf9;
       color: var(--ink);
       box-shadow: 3px 3px 0 var(--line);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
-    .myth-btn:hover:not(:disabled) { transform: translate(-1px, -2px); background: var(--paper-2); }
+    .myth-btn:hover:not(:disabled) { transform: translate(-2px, -3px); background: var(--paper-2); }
     .myth-btn:disabled { cursor: default; opacity: 0.88; }
-    .myth-btn.is-right { background: var(--sage); color: var(--paper); animation: popIn 0.5s ease; }
-    .myth-btn.is-wrong { background: var(--rust); color: var(--paper); animation: wiggle 0.5s ease; }
+    .myth-btn.is-right { background: var(--forest); color: var(--paper); animation: popIn 0.55s ease; }
+    .myth-btn.is-wrong { background: var(--terracotta); color: #fff; animation: wiggle 0.55s ease; }
 
     .myth-feedback {
       margin-top: 1.15rem;
       padding: 1rem 1.1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1.5px solid var(--line);
-      background: var(--sheet-bg);
+      background: #fffdf9;
       font-size: 0.9rem;
       line-height: 1.6;
       color: var(--muted);
-      animation: popIn 0.5s ease;
+      animation: popIn 0.55s ease;
     }
 
     .myth-feedback strong { color: var(--ink); }
 
-    /* Introspection */
     .introspect-panel {
-      background: var(--indigo);
+      background: var(--forest);
       color: var(--paper);
       border: 2px solid var(--line);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 3rem 2rem;
       text-align: center;
       box-shadow: 6px 6px 0 var(--line);
@@ -733,8 +726,8 @@
       overflow: hidden;
     }
 
-    .introspect-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #f3d29e; margin-bottom: 0.65rem; }
-    .introspect-sub { font-size: 0.9rem; color: rgba(239, 233, 220, 0.75); max-width: 440px; margin: 0 auto 2rem; line-height: 1.6; }
+    .introspect-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mustard); margin-bottom: 0.65rem; }
+    .introspect-sub { font-size: 0.9rem; color: rgba(243, 236, 224, 0.72); max-width: 440px; margin: 0 auto 2rem; line-height: 1.6; }
 
     .introspect-question {
       font-size: clamp(1.55rem, 3.3vw, 2.35rem);
@@ -752,23 +745,23 @@
     .introspect-btn {
       background: transparent;
       color: var(--paper);
-      border: 1.5px solid rgba(239, 233, 220, 0.55);
-      border-radius: 8px;
+      border: 1.5px solid rgba(243, 236, 224, 0.55);
+      border-radius: 999px;
       padding: 0.68rem 1.45rem;
       font-family: "IBM Plex Mono", monospace;
       font-size: 0.8rem;
       letter-spacing: 0.06em;
       cursor: pointer;
-      transition: background 0.35s ease, color 0.35s ease, transform 0.25s ease;
+      transition: background 0.45s ease, color 0.45s ease, transform 0.3s ease;
     }
 
-    .introspect-btn:hover { background: var(--paper); color: var(--indigo); border-color: var(--paper); transform: translateY(-2px); }
+    .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); transform: translateY(-2px); }
 
-    /* Hobbies ("Beyond the usual routine") — Grounded Archival Cards */
+    /* Hobbies Section ("Beyond the usual routine" — matching reference layout) */
     .routine-shell {
       background: var(--paper-2);
       border: 2px solid var(--line);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 1.45rem;
       box-shadow: 5px 5px 0 var(--line);
     }
@@ -795,32 +788,26 @@
     }
 
     .routine-card {
-      background: var(--sheet-bg);
+      background: var(--paper);
       border: 2px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.2rem 1.3rem;
       cursor: pointer;
       text-align: left;
       width: 100%;
       font-family: "Plus Jakarta Sans", sans-serif;
       color: var(--ink);
-      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .routine-card:hover {
       transform: translateY(-2px);
-      background: var(--paper);
-      box-shadow: 3px 3px 0 var(--line);
+      background: #faf5ec;
     }
 
     .routine-card.is-active {
-      background: var(--indigo);
-      color: var(--paper);
-      box-shadow: 4px 4px 0 var(--line);
-    }
-
-    .routine-card.is-active .routine-card-title {
-      color: var(--paper);
+      background: var(--mustard);
+      box-shadow: 3px 3px 0 var(--line);
     }
 
     .routine-card.is-spinning {
@@ -845,12 +832,12 @@
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--ochre);
-      font-weight: 600;
+      color: var(--muted);
     }
 
     .routine-card.is-active .routine-state {
-      color: #f3d29e;
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .routine-card-title {
@@ -870,17 +857,17 @@
     }
 
     .routine-card.is-active .routine-card-kicker {
-      color: rgba(239, 233, 220, 0.8);
+      color: var(--ink);
     }
 
     .routine-note-drawer {
       margin-top: 1rem;
-      background: var(--sheet-bg);
+      background: #fffdf9;
       border: 2px solid var(--line);
-      border-left: 6px solid var(--ochre);
-      border-radius: 12px;
+      border-left: 6px solid var(--terracotta);
+      border-radius: 14px;
       padding: 1.15rem 1.3rem;
-      animation: popIn 0.4s ease;
+      animation: popIn 0.45s ease;
     }
 
     .routine-note-head {
@@ -900,13 +887,13 @@
     }
 
     .routine-expanded-badge {
-      background: var(--ochre);
-      color: var(--paper);
+      background: var(--terracotta);
+      color: #fff;
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       padding: 0.14rem 0.6rem;
-      border-radius: 4px;
+      border-radius: 999px;
     }
 
     .routine-note-copy {
@@ -923,9 +910,9 @@
 
     .downtime-box {
       margin-top: 1rem;
-      background: var(--sheet-bg);
+      background: var(--paper);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.1rem 1.3rem;
     }
 
@@ -934,7 +921,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--rust);
+      color: var(--terracotta);
       font-weight: 700;
       margin-bottom: 0.35rem;
     }
@@ -950,15 +937,15 @@
       max-width: 580px;
       width: calc(100% - 2rem);
       border: 2px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.6rem;
-      background: var(--sheet-bg);
+      background: #fffdf9;
       color: var(--ink);
-      box-shadow: 8px 8px 0 var(--line);
-      animation: popIn 0.35s ease;
+      box-shadow: 10px 10px 0 var(--line);
+      animation: popIn 0.4s ease;
     }
 
-    dialog::backdrop { background: rgba(24, 32, 29, 0.55); }
+    dialog::backdrop { background: rgba(27, 36, 33, 0.55); }
 
     @media (max-width: 720px) {
       .hobbies-2x2 { grid-template-columns: 1fr; }
@@ -977,7 +964,7 @@
       .hero-awards {
         text-align: left;
         border-right: none;
-        border-left: 2px solid var(--ochre);
+        border-left: 2px solid var(--mustard);
         padding-right: 0;
         padding-left: 0.75rem;
       }
@@ -1059,7 +1046,7 @@
     <main class="sheet">
       <div class="nameplate">
         <div class="serif nameplate-name">Aastha Shetty</div>
-        <div class="mono" style="font-size: 0.78rem; color: var(--indigo);">FIELD NOTEBOOK NO. 01 &bull; PSYCHOLOGY &amp; CARE</div>
+        <div class="mono" style="font-size: 0.78rem; color: var(--forest);">FIELD NOTEBOOK NO. 01 &bull; PSYCHOLOGY &amp; CARE</div>
       </div>
 
       <div class="hero-banner">
@@ -1074,7 +1061,7 @@
 
       <div class="jar-box">
         <div>
-          <div class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--rust);">Reflection Jar</div>
+          <div class="mono" style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta);">Reflection Jar</div>
           <p id="jarText" class="serif jar-text-anim" style="font-size: 1.2rem; margin-top: 0.2rem;">
             “The curious paradox is that when I accept myself just as I am, then I can change.”
           </p>
@@ -1231,16 +1218,16 @@
           <h2 class="serif">Breathing Exercise</h2>
         </div>
 
-        <div class="breath-ledger">
-          <div class="breath-quote-line">
+        <div class="breath-section-card">
+          <div class="breath-quote-strip">
             <p class="serif">
               “A quiet, unhurried breath is often the gentlest way to steady the mind before responding to the moment.”
             </p>
           </div>
 
-          <div class="breath-columns">
-            <div class="breath-cell">
-              <div class="mono" style="font-size: 0.74rem; color: var(--rust); font-weight: 700;">4–4 BREATH RING</div>
+          <div class="breath-two-col">
+            <div class="breath-subbox--ring">
+              <div class="mono" style="font-size: 0.74rem; color: var(--terracotta);">4–4 BREATH RING</div>
               <div class="ring-wrap">
                 <div class="ring" id="ring"></div>
                 <div>
@@ -1251,8 +1238,8 @@
               </div>
             </div>
 
-            <div class="breath-cell">
-              <div class="mono" style="font-size: 0.74rem; color: var(--sage); font-weight: 700;">SENSORY GROUNDING CHECK-IN (5-4-3-2-1)</div>
+            <div class="breath-subbox--ground">
+              <div class="mono" style="font-size: 0.74rem; color: var(--forest);">SENSORY GROUNDING CHECK-IN (5-4-3-2-1)</div>
               <div id="groundPromptTitle" class="ground-step-title">5 things you can see</div>
               <p id="groundPromptCopy" class="ground-step-copy">
                 Look around your space and name five quiet details—light on a wall, texture, or colour.
@@ -1270,7 +1257,7 @@
           <h2 class="serif">Working Style &amp; Pacing</h2>
         </div>
 
-        <div class="pacing-ledger">
+        <div class="pacing-card">
           <p style="font-size: 0.94rem; color: var(--ink); line-height: 1.6;">
             Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
           </p>
@@ -1292,7 +1279,7 @@
           <div class="lang-tile" data-greet="Ela unnaru? — How are you?"><strong>Telugu</strong><span>How are you?</span></div>
           <div class="lang-tile" data-greet="Kem chho? — How are you?"><strong>Gujarati</strong><span>How are you?</span></div>
         </div>
-        <p id="greetOut" class="mono" style="font-size: 0.82rem; color: var(--indigo); margin-top: 0.65rem;">Tap any language tile to ask “How are you?”.</p>
+        <p id="greetOut" class="mono" style="font-size: 0.82rem; color: var(--plum); margin-top: 0.65rem;">Tap any language tile to ask “How are you?”.</p>
       </section>
 
       <section class="section-block reveal" id="myth">
@@ -1435,7 +1422,7 @@
   </div>
 
   <dialog id="noteModal">
-    <div class="mono" style="font-size: 0.72rem; color: var(--rust);">Research Highlights</div>
+    <div class="mono" style="font-size: 0.72rem; color: var(--terracotta);">Research Highlights</div>
     <h3 id="modalTitle" class="serif" style="font-size: 1.55rem; margin: 0.35rem 0 0.65rem;"></h3>
     <p id="modalBody" style="color: var(--muted); line-height: 1.65;"></p>
     <button type="button" class="btn-ink" id="closeModal" style="margin-top: 1.2rem;">Close</button>
@@ -1527,7 +1514,7 @@
           if (show) {
             c.style.animation = "none";
             void c.offsetHeight;
-            c.style.animation = "popIn 0.5s ease";
+            c.style.animation = "popIn 0.55s ease";
           }
         });
       });
