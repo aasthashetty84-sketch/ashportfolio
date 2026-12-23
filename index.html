@@ -443,7 +443,7 @@
     }
 
     .jar-box {
-      background: var(--paper-2);
+      background: linear-gradient(120deg, var(--paper-2) 0%, #f5dfb0 100%);
       border: 2px solid var(--line);
       border-radius: 16px;
       padding: 1.15rem 1.35rem;
@@ -453,6 +453,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      box-shadow: 4px 4px 0 var(--line);
       animation: paperSettle 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
     }
 
@@ -553,27 +554,38 @@
     .room-meta { display: block; font-size: 0.76rem; color: var(--muted); }
     .room-desc { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.58; color: var(--muted); }
 
-    /* Dedicated Breathing Exercise Section */
+    /* Dedicated Breathing Exercise Section — Rich Palette Accents */
     .breath-section-card {
-      background: var(--paper-2);
+      background: linear-gradient(155deg, #dceae4 0%, var(--paper-2) 55%, #f5deb1 100%);
       border: 2px solid var(--line);
       border-radius: 18px;
       padding: 1.45rem;
-      box-shadow: 5px 5px 0 var(--line);
+      box-shadow: 6px 6px 0 var(--line);
     }
 
     .breath-quote-strip {
-      background: var(--paper);
-      border-left: 5px solid var(--forest);
-      border-radius: 10px;
-      padding: 0.85rem 1.1rem;
+      background: var(--forest);
+      color: var(--paper);
+      border: 2px solid var(--line);
+      border-left: 7px solid var(--mustard);
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
       margin-bottom: 1.15rem;
+    }
+
+    .breath-quote-strip .mono {
+      color: var(--mustard);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.25rem;
     }
 
     .breath-quote-strip p {
       font-style: italic;
       font-size: 1.04rem;
-      color: var(--ink);
+      color: var(--paper);
     }
 
     .breath-two-col {
@@ -582,11 +594,22 @@
       gap: 1rem;
     }
 
-    .breath-subbox {
-      background: var(--paper);
+    .breath-subbox--ring {
+      background: #fffdf9;
       border: 2px solid var(--line);
+      border-top: 5px solid var(--terracotta);
       border-radius: 14px;
       padding: 1.15rem;
+      box-shadow: 3px 3px 0 rgba(27, 36, 33, 0.16);
+    }
+
+    .breath-subbox--ground {
+      background: #f6e7e2;
+      border: 2px solid var(--line);
+      border-top: 5px solid var(--plum);
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 3px 3px 0 rgba(27, 36, 33, 0.16);
     }
 
     .ring-wrap { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
@@ -596,33 +619,39 @@
       height: 66px;
       border-radius: 50%;
       border: 4px solid var(--forest);
-      background: rgba(214, 159, 46, 0.25);
+      background: radial-gradient(circle, rgba(214, 159, 46, 0.45), rgba(36, 71, 59, 0.18));
       flex-shrink: 0;
-      transition: transform 4s ease-in-out, border-color 1.2s ease;
+      transition: transform 4s ease-in-out, border-color 1.2s ease, background 1.2s ease;
     }
 
-    .ring.inhale { transform: scale(1.24); border-color: var(--terracotta); }
+    .ring.inhale {
+      transform: scale(1.24);
+      border-color: var(--terracotta);
+      background: radial-gradient(circle, rgba(196, 93, 59, 0.35), rgba(214, 159, 46, 0.25));
+    }
 
     .ground-step-title {
       font-family: "Fraunces", serif;
       font-size: 1.15rem;
       font-weight: 700;
       margin-top: 0.45rem;
-      color: var(--ink);
+      color: var(--plum);
     }
 
     .ground-step-copy {
       font-size: 0.88rem;
-      color: var(--muted);
+      color: var(--ink);
       margin-top: 0.25rem;
       line-height: 1.5;
     }
 
     .pacing-card {
-      background: var(--paper-2);
+      background: linear-gradient(120deg, #ead7e8 0%, var(--paper-2) 100%);
       border: 2px solid var(--line);
+      border-left: 6px solid var(--plum);
       border-radius: 14px;
-      padding: 1.15rem;
+      padding: 1.15rem 1.3rem;
+      box-shadow: 4px 4px 0 var(--line);
     }
 
     .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.75rem; }
@@ -635,6 +664,10 @@
       cursor: pointer;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
     }
+    .lang-tile:nth-child(4n+1) { border-top: 4px solid var(--forest); }
+    .lang-tile:nth-child(4n+2) { border-top: 4px solid var(--terracotta); }
+    .lang-tile:nth-child(4n+3) { border-top: 4px solid var(--mustard); }
+    .lang-tile:nth-child(4n+4) { border-top: 4px solid var(--plum); }
     .lang-tile:hover { transform: translateY(-4px) rotate(-1deg); background: var(--mustard); box-shadow: 4px 4px 0 var(--line); }
     .lang-tile strong { display: block; font-family: "Fraunces", serif; font-size: 1.12rem; }
     .lang-tile span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
@@ -742,13 +775,13 @@
 
     .introspect-btn:hover { background: var(--paper); color: var(--forest); border-color: var(--paper); transform: translateY(-2px); }
 
-    /* Hobbies Section ("Beyond the usual routine" — matching reference layout) */
+    /* Hobbies Section ("Beyond the usual routine") with Palette Variety */
     .routine-shell {
-      background: var(--paper-2);
+      background: linear-gradient(160deg, var(--paper-2) 0%, #f3e3c3 60%, #e4ebe6 100%);
       border: 2px solid var(--line);
       border-radius: 20px;
       padding: 1.45rem;
-      box-shadow: 5px 5px 0 var(--line);
+      box-shadow: 6px 6px 0 var(--line);
     }
 
     .routine-top {
@@ -773,7 +806,7 @@
     }
 
     .routine-card {
-      background: var(--paper);
+      background: #fffdf9;
       border: 2px solid var(--line);
       border-radius: 14px;
       padding: 1.2rem 1.3rem;
@@ -782,17 +815,24 @@
       width: 100%;
       font-family: "Plus Jakarta Sans", sans-serif;
       color: var(--ink);
+      box-shadow: 3px 3px 0 rgba(27, 36, 33, 0.14);
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .routine-card[data-hobby="pages"] { border-left: 6px solid var(--forest); }
+    .routine-card[data-hobby="screen"] { border-left: 6px solid var(--plum); }
+    .routine-card[data-hobby="kitchen"] { border-left: 6px solid var(--terracotta); }
+    .routine-card[data-hobby="hand"] { border-left: 6px solid var(--mustard); }
+
     .routine-card:hover {
-      transform: translateY(-2px);
-      background: #faf5ec;
+      transform: translateY(-3px);
+      background: var(--paper);
+      box-shadow: 5px 5px 0 var(--line);
     }
 
     .routine-card.is-active {
       background: var(--mustard);
-      box-shadow: 3px 3px 0 var(--line);
+      box-shadow: 4px 4px 0 var(--line);
     }
 
     .routine-card.is-spinning {
@@ -849,9 +889,10 @@
       margin-top: 1rem;
       background: #fffdf9;
       border: 2px solid var(--line);
-      border-left: 6px solid var(--terracotta);
+      border-left: 7px solid var(--terracotta);
       border-radius: 14px;
       padding: 1.15rem 1.3rem;
+      box-shadow: 4px 4px 0 var(--line);
       animation: popIn 0.45s ease;
     }
 
@@ -895,10 +936,13 @@
 
     .downtime-box {
       margin-top: 1rem;
-      background: var(--paper);
-      border: 1.5px solid var(--line);
+      background: var(--forest);
+      color: var(--paper);
+      border: 2px solid var(--line);
+      border-left: 7px solid var(--mustard);
       border-radius: 14px;
-      padding: 1.1rem 1.3rem;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 4px 4px 0 var(--line);
     }
 
     .downtime-label {
@@ -906,14 +950,14 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--terracotta);
+      color: var(--mustard);
       font-weight: 700;
       margin-bottom: 0.35rem;
     }
 
     .downtime-quote {
       font-size: 1rem;
-      color: var(--ink);
+      color: var(--paper);
       line-height: 1.55;
     }
 
@@ -1205,31 +1249,32 @@
 
         <div class="breath-section-card">
           <div class="breath-quote-strip">
+            <span class="mono">Quiet Reset</span>
             <p class="serif">
               “A quiet, unhurried breath is often the gentlest way to steady the mind before responding to the moment.”
             </p>
           </div>
 
           <div class="breath-two-col">
-            <div class="breath-subbox">
-              <div class="mono" style="font-size: 0.74rem; color: var(--terracotta);">4–4 BREATH RING</div>
+            <div class="breath-subbox--ring">
+              <div class="mono" style="font-size: 0.74rem; color: var(--terracotta); font-weight: 700;">4–4 BREATH RING</div>
               <div class="ring-wrap">
                 <div class="ring" id="ring"></div>
                 <div>
                   <div id="ringText" style="font-weight: 600;">Pause &amp; Respond</div>
                   <div id="breathCycles" class="mono" style="font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem;">Cycles: 0</div>
-                  <button type="button" class="chip" id="ringBtn" style="margin-top: 0.45rem;">Start cycle</button>
+                  <button type="button" class="chip" id="ringBtn" style="margin-top: 0.45rem; background: var(--mustard);">Start cycle</button>
                 </div>
               </div>
             </div>
 
-            <div class="breath-subbox">
-              <div class="mono" style="font-size: 0.74rem; color: var(--forest);">SENSORY GROUNDING CHECK-IN (5-4-3-2-1)</div>
+            <div class="breath-subbox--ground">
+              <div class="mono" style="font-size: 0.74rem; color: var(--plum); font-weight: 700;">SENSORY GROUNDING CHECK-IN (5-4-3-2-1)</div>
               <div id="groundPromptTitle" class="ground-step-title">5 things you can see</div>
               <p id="groundPromptCopy" class="ground-step-copy">
                 Look around your space and name five quiet details—light on a wall, texture, or colour.
               </p>
-              <button type="button" class="chip" id="groundNextBtn" style="margin-top: 0.65rem;">Next grounding cue &rarr;</button>
+              <button type="button" class="chip" id="groundNextBtn" style="margin-top: 0.65rem; background: var(--paper);">Next grounding cue &rarr;</button>
             </div>
           </div>
         </div>
@@ -1243,6 +1288,7 @@
         </div>
 
         <div class="pacing-card">
+          <div class="mono" style="font-size: 0.72rem; color: var(--plum); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.3rem;">Collaboration &amp; Rhythm</div>
           <p style="font-size: 0.94rem; color: var(--ink); line-height: 1.6;">
             Clear writer, structured planner, collaborative leader with high emotional intelligence—built for clinical &amp; psycho-oncology teams.
           </p>
